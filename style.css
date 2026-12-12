@@ -10,6 +10,7 @@
   --text: #f4f4f4;
   --text-secondary: #cccccc;
   --accent: #d4af37;
+  --snow-color: #ffffff;
   --transition-speed: 0.3s;
 }
 
@@ -18,6 +19,7 @@
   --card-bg: #ffffff;
   --text: #1a1a1a;
   --text-secondary: #555555;
+  --snow-color: #7ea9cc;
 }
 
 html {
@@ -883,4 +885,82 @@ footer {
   transform-origin: center;
   width: 100vh !important;
   height: 100vw !important;
+}
+
+/* Falling cat treats */
+.falling-treats {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 9998;
+}
+
+.falling-treats .treat {
+  position: absolute;
+  top: -8vh;
+  font-size: 1.8rem;
+  opacity: 0.7;
+  animation-name: treat-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: 1;
+  will-change: transform;
+}
+
+@keyframes treat-fall {
+  0% {
+    transform: translateY(-10vh) rotate(0deg);
+  }
+  100% {
+    transform: translateY(110vh) rotate(360deg);
+  }
+}
+
+/* Ambient snowfall (site-wide) */
+.snowfall {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 9997;
+}
+
+.snowfall .flake {
+  position: absolute;
+  top: -8vh;
+  color: var(--snow-color);
+  animation-name: snow-fall, flake-jiggle;
+  animation-timing-function: linear, ease-in-out;
+  animation-iteration-count: 1, infinite;
+  animation-direction: normal, alternate;
+  will-change: transform;
+}
+
+@keyframes snow-fall {
+  0% {
+    transform: translateY(-10vh) translateX(0) rotate(0deg);
+  }
+  100% {
+    transform: translateY(110vh) translateX(var(--snow-drift, 0px))
+      rotate(180deg);
+  }
+}
+
+/* Horizontal jiggle: animates the independent `translate` property so it
+   composes with snow-fall's `transform` (no override conflict). Amplitude
+   (--jiggle) and period are randomized per flake in js/falling-effects.js. */
+@keyframes flake-jiggle {
+  from {
+    translate: calc(-1 * var(--jiggle, 0px)) 0;
+  }
+  to {
+    translate: var(--jiggle, 0px) 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .falling-treats,
+  .snowfall {
+    display: none;
+  }
 }
