@@ -1,30 +1,38 @@
-import { writeFileSync } from 'node:fs';
-import { join } from 'node:path';
-import xml2js from 'xml2js';
+import { writeFileSync } from "node:fs";
+import { join } from "node:path";
+import xml2js from "xml2js";
 
 const rssFeeds = [
-  'https://www.thecatniptimes.com/feed/',
-  'https://www.goodnewsnetwork.org/feed/'
+  "https://www.thecatniptimes.com/feed/",
+  "https://www.goodnewsnetwork.org/feed/"
 ];
 
 const catPatterns = [
-  /\bcat\b/i, /\bcats\b/i, /\bfeline\b/i, /\bfelines\b/i,
-  /\bkitten\b/i, /\bkittens\b/i,
-  /\bstray\s+cats?\b/i, /\blost\s+cats?\b/i,
-  /\brescue\s+cats?\b/i, /\bpet\s+cats?\b/i,
-  /\bcats?\s+care\b/i, /\bcats?\s+food\b/i,
-  /\bcats?\s+health\b/i, /\bcats?\s+behavior\b/i
+  /\bcat\b/i,
+  /\bcats\b/i,
+  /\bfeline\b/i,
+  /\bfelines\b/i,
+  /\bkitten\b/i,
+  /\bkittens\b/i,
+  /\bstray\s+cats?\b/i,
+  /\blost\s+cats?\b/i,
+  /\brescue\s+cats?\b/i,
+  /\bpet\s+cats?\b/i,
+  /\bcats?\s+care\b/i,
+  /\bcats?\s+food\b/i,
+  /\bcats?\s+health\b/i,
+  /\bcats?\s+behavior\b/i
 ];
 
 function extractText(val) {
-  if (typeof val === 'string') return val;
-  if (Array.isArray(val)) return val[0] || '';
-  if (val && typeof val._ === 'string') return val._;
-  return '';
+  if (typeof val === "string") return val;
+  if (Array.isArray(val)) return val[0] || "";
+  if (val && typeof val._ === "string") return val._;
+  return "";
 }
 
 function stripHtml(html) {
-  return html.replace(/<[^>]*>/g, ' ').replace(/&#\d+;/g, ' ');
+  return html.replace(/<[^>]*>/g, " ").replace(/&#\d+;/g, " ");
 }
 
 function isCatRelated(item) {
@@ -49,12 +57,16 @@ async function fetchFeed(rssUrl) {
 
     const itemArr = Array.isArray(items) ? items : [items];
 
-    return itemArr.map((item) => ({
-      title: item.title || '',
-      link: item.link || '',
-      description: extractText(item.description),
-      pubDate: new Date(typeof item.pubDate === 'string' ? item.pubDate : '').getTime()
-    })).filter((item) => !Number.isNaN(item.pubDate));
+    return itemArr
+      .map((item) => ({
+        title: item.title || "",
+        link: item.link || "",
+        description: extractText(item.description),
+        pubDate: new Date(
+          typeof item.pubDate === "string" ? item.pubDate : ""
+        ).getTime()
+      }))
+      .filter((item) => !Number.isNaN(item.pubDate));
   } catch {
     return [];
   }
@@ -79,7 +91,7 @@ async function main() {
     title: item.title,
     link: item.link
   }));
-  const outputPath = join('data', 'cat-news.json');
+  const outputPath = join("data", "cat-news.json");
 
   writeFileSync(outputPath, JSON.stringify(top10, null, 2));
   console.log(`Wrote ${top10.length} items to ${outputPath}`);

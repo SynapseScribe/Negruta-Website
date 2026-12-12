@@ -23,6 +23,6 @@ export const GraphifyPlugin = async ({ directory }) => {
           output.args.command;
         reminded = true;
       }
-    },
+    }
   };
 };

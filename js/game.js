@@ -212,7 +212,8 @@ let bgTreeStripWidth = 0;
 // First strip (grass)
 function randomGrassGap() {
   return Math.floor(
-    grassMinSpacingScaled + Math.random() * (grassMaxSpacingScaled - grassMinSpacingScaled)
+    grassMinSpacingScaled +
+      Math.random() * (grassMaxSpacingScaled - grassMinSpacingScaled)
   );
 }
 
@@ -313,8 +314,7 @@ function initBgTreeStrips(heightFactor) {
   const margin = Math.max(...bgTreeSizes);
   let x = margin;
   while (x < stripW - margin) {
-    const emoji =
-      bgTreeEmojis[Math.floor(Math.random() * bgTreeEmojis.length)];
+    const emoji = bgTreeEmojis[Math.floor(Math.random() * bgTreeEmojis.length)];
     const size = bgTreeSizes[Math.floor(Math.random() * bgTreeSizes.length)];
     const img = renderCache.get(emoji, Math.round(size));
     if (img) {
@@ -670,9 +670,9 @@ async function initObstacleCache(progressCallback) {
 function spawnObstacle() {
   const obstacleVerticalOffset = Math.floor(60 * scale);
 
-  const size = obstacleSizesScaled[Math.floor(Math.random() * obstacleSizesScaled.length)];
-  const type =
-    obstacleTypes[Math.floor(Math.random() * obstacleTypes.length)];
+  const size =
+    obstacleSizesScaled[Math.floor(Math.random() * obstacleSizesScaled.length)];
+  const type = obstacleTypes[Math.floor(Math.random() * obstacleTypes.length)];
   const img = renderCache.get(type, size); // cheap if cached
   obstacles.push({
     x: canvas.width,
@@ -769,7 +769,9 @@ async function initCollectibleCache(progressCallback) {
 
 function spawnCollectible() {
   const size =
-    collectibleSizesScaled[Math.floor(Math.random() * collectibleSizesScaled.length)];
+    collectibleSizesScaled[
+      Math.floor(Math.random() * collectibleSizesScaled.length)
+    ];
   const type =
     collectibleTypes[Math.floor(Math.random() * collectibleTypes.length)];
   const y =
@@ -936,11 +938,15 @@ function computeScale() {
   initialSpeedScaled = Math.round(initialSpeed * scale * 10) / 10;
   maxSpeedScaled = Math.round(maxSpeed * scale * 10) / 10;
   speedIncrementScaled = Math.round(speedIncrement * scale * 100) / 100;
-  collisionHorizontalPaddingScaled = Math.round(collisionHorizontalPadding * scale);
+  collisionHorizontalPaddingScaled = Math.round(
+    collisionHorizontalPadding * scale
+  );
   obstacleHitboxInsetScaled = Math.round(obstacleHitboxInset * scale);
   collisionVerticalPaddingScaled = Math.round(collisionVerticalPadding * scale);
   obstacleSizesScaled = obstacleSizes.map((s) => Math.round(s * scale));
-  autojumpVerticalToleranceScaled = Math.round(autojumpVerticalTolerance * scale);
+  autojumpVerticalToleranceScaled = Math.round(
+    autojumpVerticalTolerance * scale
+  );
   autojumpHorizontalMarginScaled = Math.round(autojumpHorizontalMargin * scale);
   grassMinSpacingScaled = Math.round(grassMinSpacing * scale);
   grassMaxSpacingScaled = Math.round(grassMaxSpacing * scale);
@@ -1464,7 +1470,8 @@ function update(timestamp) {
       catTop < obsBottom - collisionVerticalPaddingScaled &&
       // require more horizontal overlap (ignore glancing side contacts)
       catLeft < obsRight - collisionHorizontalPaddingScaled &&
-      catRight >= obsLeft + obstacleHitboxInsetScaled + collisionHorizontalPaddingScaled
+      catRight >=
+        obsLeft + obstacleHitboxInsetScaled + collisionHorizontalPaddingScaled
     ) {
       meow();
       gameOver();
@@ -1700,11 +1707,11 @@ function isPortrait() {
 function enableLandscapeRotation() {
   if (!isPortrait()) return;
   if (screen.orientation && screen.orientation.lock) {
-    screen.orientation.lock('landscape-primary').catch(() => {
-      canvasWrapper.classList.add('landscape-rotate');
+    screen.orientation.lock("landscape-primary").catch(() => {
+      canvasWrapper.classList.add("landscape-rotate");
     });
   } else {
-    canvasWrapper.classList.add('landscape-rotate');
+    canvasWrapper.classList.add("landscape-rotate");
   }
 }
 
@@ -1712,7 +1719,7 @@ function disableLandscapeRotation() {
   if (screen.orientation && screen.orientation.unlock) {
     screen.orientation.unlock();
   }
-  canvasWrapper.classList.remove('landscape-rotate');
+  canvasWrapper.classList.remove("landscape-rotate");
 }
 
 // Fullscreen toggle for game canvas
@@ -1722,7 +1729,8 @@ if (canvasWrapper.requestFullscreen || canvasWrapper.webkitRequestFullscreen) {
       document.exitFullscreen();
     } else {
       if (canvasWrapper.requestFullscreen) canvasWrapper.requestFullscreen();
-      else if (canvasWrapper.webkitRequestFullscreen) canvasWrapper.webkitRequestFullscreen();
+      else if (canvasWrapper.webkitRequestFullscreen)
+        canvasWrapper.webkitRequestFullscreen();
     }
   }
 

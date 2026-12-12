@@ -16,7 +16,6 @@
   2.8 Use `Explore` subagent to explore codebase (quickly find files by patterns, search code for keywords, or answer questions about the codebase)
   2.9 Use `General` subagent for researching complex questions and executing multi-step tasks. Has full tool access (except todo), so it can make file changes when needed. Use this to run multiple units of work in parallel.
 
-
 - 3.0 EDITING
   3.1 To confirm unix style (LF) line ending in pwsh: (Get-Content -Raw "filename") -match "(?<!`r)`n"
   3.2 Before editing, make sure the line endings are unix style (LF). If not, convert line endings to Unix style:use dos2unix (already installed - as windows version) OR (Get-Content -Raw filename) -replace "\r\n", "`n" | Set-Content -NoNewline filename.
@@ -60,7 +59,6 @@
   7.19 Check `.pipeline/issues-dependencies.txt` when working on issues, and update it on issue open/closure as long as it impacts the other issues dependent on it.
   7.20 Check `.pipeline/issues.txt` when working on issues to quickly check if duplicate, and update it on issue open or closure (Completed ok (Closed) / Closed as duplicate / Closed as not planned). This will contain one issue per line: <#> (issue number) - Title - Status (same as output of `gh issue list --state all --json number,title,state --jq '.[] | "\(.number) - \(.title) - \(.state)"'`)
 
-
 - 8.0 graphify
 
 This project has a knowledge graph at graphify-out/ with god nodes, community structure, and cross-file relationships.
@@ -68,12 +66,12 @@ This project has a knowledge graph at graphify-out/ with god nodes, community st
 When the user types `/graphify`, use the installed graphify skill or instructions before doing anything else.
 
 Rules:
+
 - For codebase questions, first run `graphify query "<question>"` when graphify-out/graph.json exists. Use `graphify path "<A>" "<B>"` for relationships and `graphify explain "<concept>"` for focused concepts. These return a scoped subgraph, usually much smaller than GRAPH_REPORT.md or raw grep output.
 - Dirty graphify-out/ files are expected after hooks or incremental updates; dirty graph files are not a reason to skip graphify. Only skip graphify if the task is about stale or incorrect graph output, or the user explicitly says not to use it.
 - If graphify-out/wiki/index.md exists, use it for broad navigation instead of raw source browsing.
 - Read graphify-out/GRAPH_REPORT.md only for broad architecture review or when query/path/explain do not surface enough context.
 - After modifying code, run `graphify update .` to keep the graph current (AST-only, no API cost).
-
 
 - SELF-IMPROVEMENT RULES
   9.1 review existing rules in this file, keep them in memory during discussion.
