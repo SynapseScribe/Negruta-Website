@@ -964,3 +964,42 @@ footer {
     display: none;
   }
 }
+
+/* Christmas playlist (issue #69) */
+.christmas-playlist {
+  background-color: var(--card-bg);
+  padding: 2rem;
+  border-radius: 15px;
+  margin-top: 3rem;
+  border: 1px solid var(--accent);
+  transition: background-color var(--transition-speed);
+}
+
+.christmas-playlist h3 {
+  color: #d4af37;
+  text-align: center;
+}
+
+.playlist-embed {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+}
+
+.playlist-embed iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.playlist-fallback {
+  text-align: center;
+  color: var(--text-secondary);
+  margin-bottom: 0;
+}
+
+.playlist-fallback a {
+  color: var(--accent);
+}
