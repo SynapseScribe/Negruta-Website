@@ -31,4 +31,4 @@
 65 - [Pipeline][FEATURE] Global cross-device leaderboard via GitHub Actions workflow dispatch - OPEN
 67 - [Pipeline][FEATURE] Add snowflakes to the page - CLOSED
 68 - [Pipeline][FEATURE] Black cat with red hat scratching Christmas tree GIF - OPEN
-69 - [Pipeline][FEATURE] Christmas songs playlist - OPEN
+69 - [Pipeline][FEATURE] Christmas songs playlist - CLOSED
