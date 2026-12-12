@@ -5,6 +5,8 @@
 
 ## Dependencies
 
+- #67 snowflakes, #68 cat GIF, #69 Christmas playlist: all independent of each other, no cross-dependencies.
+
 
 
 ## Notes
