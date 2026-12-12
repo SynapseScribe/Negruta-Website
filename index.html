@@ -67,6 +67,38 @@ Error with Permissions-Policy header: Unrecognized feature: 'attribution-reporti
         </ul>
       </section>
 
+      <section class="christmas-playlist" id="christmas-playlist">
+        <h3>🎄 Christmas Bongo Cat 2023 🎄</h3>
+        <div class="playlist-embed">
+          <iframe
+            id="christmas-player"
+            src="https://www.youtube-nocookie.com/embed/videoseries?list=PLbaA51y7FXDnLYSOkpUMfX85hgnHc0U5G"
+            title="Christmas Bongo Cat 2023 playlist"
+            loading="lazy"
+            allow="
+              accelerometer;
+              autoplay;
+              clipboard-write;
+              encrypted-media;
+              gyroscope;
+              picture-in-picture;
+              web-share;
+            "
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+          ></iframe>
+        </div>
+        <p class="playlist-fallback">
+          Player not loading?
+          <a
+            href="https://www.youtube.com/playlist?list=PLbaA51y7FXDnLYSOkpUMfX85hgnHc0U5G"
+            target="_blank"
+            rel="noopener"
+            >Watch the playlist on YouTube</a
+          >
+        </p>
+      </section>
+
       <section class="carousel" id="negruta-carousel">
         <div class="carousel-container">
           <button type="button" class="carousel-prev" onclick="moveSlide(-1)">
@@ -281,5 +313,6 @@ Error with Permissions-Policy header: Unrecognized feature: 'attribution-reporti
     <script src="js/floating-cats.js"></script>
     <script src="js/falling-effects.js"></script>
     <script src="js/game.js"></script>
+    <script src="js/christmas-player.js"></script>
   </body>
 </html>

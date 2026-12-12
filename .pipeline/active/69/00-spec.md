@@ -24,3 +24,7 @@ Festive Christmas music playlist on the site.
 ## Decisions (from user)
 
 - Embedded player section.
+- **Provider**: YouTube via `youtube-nocookie.com` (privacy-enhanced mode, no Google account tracking).
+- **Placement**: its own section in `index.html`, after the "Why we love Negruta" (`.about`, id `negruta`) section and before the photos carousel (`.carousel`, id `negruta-carousel`).
+- **Playlist UI**: visible on desktop only. On mobile (< 768px) the embed shows a plain player without the playlist panel (embed URL without `list=` on mobile, set via JS matchMedia).
+- Player responsive (aspect-ratio 16:9 wrapper), no autoplay, fallback link to the playlist on YouTube for users with iframes blocked.
