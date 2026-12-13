@@ -27,7 +27,7 @@
       maxOpacity = null,
       driftVar = null,
       driftPx = 0,
-      jiggle = null,
+      jiggle = null
     } = config;
 
     function spawn(startMidFall) {
@@ -64,9 +64,7 @@
           jiggle.minPeriod +
           Math.random() * (jiggle.maxPeriod - jiggle.minPeriod);
         el.style.animationDuration = `${duration}s, ${jigglePeriod}s`;
-        const fallDelay = startMidFall
-          ? `-${Math.random() * duration}s`
-          : "0s";
+        const fallDelay = startMidFall ? `-${Math.random() * duration}s` : "0s";
         el.style.animationDelay = `${fallDelay}, -${
           Math.random() * jigglePeriod
         }s`;
@@ -104,7 +102,7 @@
     minDuration: 12,
     maxDuration: 26,
     minFontSize: 1.2,
-    maxFontSize: 2.6,
+    maxFontSize: 2.6
   });
 
   // Ambient snowfall (#67)
@@ -121,6 +119,6 @@
     maxOpacity: 0.95,
     driftVar: "--snow-drift",
     driftPx: 60,
-    jiggle: { minPx: 6, maxPx: 18, minPeriod: 4, maxPeriod: 8 },
+    jiggle: { minPx: 6, maxPx: 18, minPeriod: 4, maxPeriod: 8 }
   });
 })();

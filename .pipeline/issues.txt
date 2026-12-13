@@ -30,5 +30,5 @@
 30 - fix: remove redundant nextObstacleFrame > 0 check - CLOSED
 65 - [Pipeline][FEATURE] Global cross-device leaderboard via GitHub Actions workflow dispatch - OPEN
 67 - [Pipeline][FEATURE] Add snowflakes to the page - CLOSED
-68 - [Pipeline][FEATURE] Christmas video carousel (ComfyUI-generated videos) - OPEN
+68 - [Pipeline][FEATURE] Christmas video carousel (ComfyUI-generated videos) - CLOSED
 69 - [Pipeline][FEATURE] Christmas songs playlist - CLOSED

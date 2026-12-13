@@ -1,6 +1,7 @@
 # #67 — Plan: Add snowflakes to the page
 
 ## Files & changes
+
 1. **`js/snowflakes.js` (new)** — ambient snowfall, site-wide:
    - Fixed cap of `FLAKES_ON_SCREEN = 20` flakes (subtle by design; treats rain is denser).
    - Randomized per flake: glyph from `❄ ❅ ❆`, font-size 0.7-2.1rem, opacity 0.45-0.95, fall duration 12-26s, horizontal drift via `--snow-drift` custom property (-60..+60px).
@@ -16,8 +17,10 @@
 3. **`index.html`** — `<div class="snowfall" aria-hidden="true">` right after the treats overlay; `<script src="js/snowflakes.js">` after `falling-treats.js`.
 
 ## Visual impact
+
 - Subtle vs. the treats: fewer particles, 12-26s falls (vs. fast treat rain), low opacity, gentle drift.
 - Works in both themes via `--snow-color`; no effect on game canvas, layout, or interaction (`pointer-events: none`).
 
 ## Mobile/desktop
+
 - Fixed modest count (20) keeps battery/FPS fine on mobile; transform-only animation stays compositor-friendly.
