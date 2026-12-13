@@ -1,0 +1,4 @@
+# Rules file: read as raw text by the AI, must not be reformatted.
+# (An unescaped backtick in rule 3.2 opens an unclosed markdown code span,
+#  which made Prettier strip the indent of rule 3.3 - see AGENTS.md 3.2.)
+AGENTS.md

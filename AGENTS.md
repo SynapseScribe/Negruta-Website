@@ -19,7 +19,7 @@
 - 3.0 EDITING
   3.1 To confirm unix style (LF) line ending in pwsh: (Get-Content -Raw "filename") -match "(?<!`r)`n"
   3.2 Before editing, make sure the line endings are unix style (LF). If not, convert line endings to Unix style:use dos2unix (already installed - as windows version) OR (Get-Content -Raw filename) -replace "\r\n", "`n" | Set-Content -NoNewline filename.
-3.3 When using edit tool, always use small, unique precise substrings for `oldString` to avoid whitespace/line ending mismatches. If too large or has tab/space issues, break into smaller matches.
+  3.3 When using edit tool, always use small, unique precise substrings for `oldString` to avoid whitespace/line ending mismatches. If too large or has tab/space issues, break into smaller matches.
   3.4 Present a summary of planned changes at the start of a task, then proceed; ask again only if the scope changes unexpectedly.
   3.5 For indentation, always use spaces, instead of tabs.
 
@@ -77,3 +77,6 @@ Rules:
   9.1 review existing rules in this file, keep them in memory during discussion.
   9.2 create/update knowledge in this section, whenever you learned something out of the ordinary that could help in the future (eg. how to use a specific tool after failing multiple times). This (9.X) is the only section where you (the AI model) are allowed to modify/create lines in this file (AGENTS.md).
   9.3 apply any newly created or edited rules on your following replies
+  9.4 The cat-news CI bot commits directly to master ("chore: update cat news feed [skip ci]") on its own schedule; if it lands while I'm working, my master push gets rejected as non-fast-forward. Fix (approved 2026-12-13): `git pull origin master --no-edit` then push. Do NOT rebase master onto origin in this case - rebasing rewrites the PR head commit SHA, making it unreachable from master, which prevents GitHub from auto-marking the PR merged and auto-closing the issue.
+  9.5 GitHub auto-marks a PR as MERGED (and closes issues linked via "Fixes #N") as soon as the PR's head commit becomes reachable from the base branch - even when pushed directly to master instead of merged via the PR UI. So the rule 7.13 flow (local merge into master + push) closes issues automatically; verify with `gh pr view <#> --json state` and `gh issue view <#> --json state` after pushing master.
+  9.6 Prettier reformats markdown files: an unescaped backtick in a rule line (e.g. the PowerShell escape char in 3.2) opens an unclosed inline-code span, making prettier strip the indent of the following line. AGENTS.md is now protected via .prettierignore; if other .md files get mangled by prettier, check for unbalanced backticks per line first.
