@@ -1003,3 +1003,24 @@ footer {
 .playlist-fallback a {
   color: var(--accent);
 }
+
+/* Christmas special videos carousel (issue #68) */
+.christmas-videos {
+  background-color: var(--card-bg);
+  padding: 2rem;
+  border-radius: 15px;
+  margin-top: 3rem;
+  border: 1px solid var(--accent);
+  transition: background-color var(--transition-speed);
+}
+
+.christmas-videos h3 {
+  color: #d4af37;
+  text-align: center;
+}
+
+.christmas-videos .carousel-slides video {
+  width: 100%;
+  flex-shrink: 0;
+  height: auto;
+}

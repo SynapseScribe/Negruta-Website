@@ -58,6 +58,60 @@ Error with Permissions-Policy header: Unrecognized feature: 'attribution-reporti
         </div>
       </section>
 
+      <section class="carousel christmas-videos" id="christmas-videos">
+        <h3>🎄 Christmas Special 🎄</h3>
+        <div class="carousel-container">
+          <button
+            type="button"
+            class="carousel-prev"
+            onclick="moveSlide(this, -1)"
+          >
+            &#10094;
+          </button>
+          <div class="carousel-slides">
+            <video
+              controls
+              loop
+              playsinline
+              preload="metadata"
+              aria-label="AI-generated Christmas special video 1 of 4"
+              src="assets/video/christmas_special/LTX-2.5_i2v_00017_.mp4"
+            ></video>
+            <video
+              controls
+              loop
+              playsinline
+              preload="metadata"
+              aria-label="AI-generated Christmas special video 2 of 4"
+              src="assets/video/christmas_special/LTX-2.5_i2v_00005_.mp4"
+            ></video>
+            <video
+              controls
+              loop
+              playsinline
+              preload="metadata"
+              aria-label="AI-generated Christmas special video 3 of 4"
+              src="assets/video/christmas_special/MiniMax_H3_00019_.mp4"
+            ></video>
+            <video
+              controls
+              loop
+              playsinline
+              preload="metadata"
+              aria-label="AI-generated Christmas special video 4 of 4"
+              src="assets/video/christmas_special/Pika_H3_Flex_T2V_00004_.mp4"
+            ></video>
+          </div>
+          <button
+            type="button"
+            class="carousel-next"
+            onclick="moveSlide(this, 1)"
+          >
+            &#10095;
+          </button>
+        </div>
+      </section>
+
       <section class="about" id="negruta">
         <h3>Why we love Negruta</h3>
         <ul class="about-list">
@@ -71,14 +125,22 @@ Error with Permissions-Policy header: Unrecognized feature: 'attribution-reporti
         <h3>🎄 Christmas Bongo Cat 2023 🎄</h3>
         <div class="playlist-embed">
           <iframe
-  id="christmas-player"
-  src="https://www.youtube-nocookie.com/embed/videoseries?list=PLbaA51y7FXDnLYSOkpUMfX85hgnHc0U5G&enablejsapi=1"
-  title="Christmas Bongo Cat 2023 playlist"
-  loading="lazy"
-  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-  referrerpolicy="strict-origin-when-cross-origin"
-  allowfullscreen
-></iframe>
+            id="christmas-player"
+            src="https://www.youtube-nocookie.com/embed/videoseries?list=PLbaA51y7FXDnLYSOkpUMfX85hgnHc0U5G&enablejsapi=1"
+            title="Christmas Bongo Cat 2023 playlist"
+            loading="lazy"
+            allow="
+              accelerometer;
+              autoplay;
+              clipboard-write;
+              encrypted-media;
+              gyroscope;
+              picture-in-picture;
+              web-share;
+            "
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+          ></iframe>
         </div>
         <p class="playlist-fallback">
           Player not loading?
@@ -93,7 +155,11 @@ Error with Permissions-Policy header: Unrecognized feature: 'attribution-reporti
 
       <section class="carousel" id="negruta-carousel">
         <div class="carousel-container">
-          <button type="button" class="carousel-prev" onclick="moveSlide(-1)">
+          <button
+            type="button"
+            class="carousel-prev"
+            onclick="moveSlide(this, -1)"
+          >
             &#10094;
           </button>
           <div class="carousel-slides">
@@ -154,7 +220,11 @@ Error with Permissions-Policy header: Unrecognized feature: 'attribution-reporti
               alt="Negruta Photo"
             >
           </div>
-          <button type="button" class="carousel-next" onclick="moveSlide(1)">
+          <button
+            type="button"
+            class="carousel-next"
+            onclick="moveSlide(this, 1)"
+          >
             &#10095;
           </button>
         </div>
