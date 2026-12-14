@@ -13,7 +13,7 @@ No changes to `style.css`, `js/side-panel.js`, or any other file.
 Insert into the `<ul>` (current order lines 356–363), producing:
 
 1. `Hero` → `#hero` (existing)
-2. **`Christmas Special` → `#christmas-videos`** (NEW)
+2. **`🎄 Christmas Special 🎄` → `#christmas-videos`** (NEW)
 3. `About Negruta` → `#negruta` (existing)
 4. **`🎄 Christmas Bongo Cat 2023 🎄` → `#christmas-playlist`** (NEW)
 5. `Carousel` → `#negruta-carousel` (existing)

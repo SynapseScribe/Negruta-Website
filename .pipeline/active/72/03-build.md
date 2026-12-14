@@ -4,10 +4,14 @@
 
 `index.html` — Quick Links side panel `<ul>`: inserted two entries in page-section order:
 
-- `<li><a href="#christmas-videos">Christmas Special</a></li>` (after Hero)
+- `<li><a href="#christmas-videos">🎄 Christmas Special 🎄</a></li>` (after Hero)
 - `<li><a href="#christmas-playlist">🎄 Christmas Bongo Cat 2023 🎄</a></li>` (after About Negruta)
 
-No other files modified. No CSS/JS changes required (investigate stage confirmed panel is item-count agnostic and hidden on mobile).
+No CSS/JS changes required for the feature itself (investigate stage confirmed panel is item-count agnostic and hidden on mobile). Drive-by during verify: `js/christmas-player.js:39` `new YT.Player` → `new window.YT.Player` (pre-existing `no-undef` lint error from #69; rule 7.11).
+
+## Follow-up tweak (user feedback during testing)
+
+- "Christmas Special" quick-link label updated to "🎄 Christmas Special 🎄" to match the Bongo Cat link style (commit on same branch/PR).
 
 ## Commit
 

@@ -17,7 +17,7 @@ Add two new entries to the Quick Links menu (the `.side-panel` that slides in fr
 | #   | Label                          | Target                | Status   |
 | --- | ------------------------------ | --------------------- | -------- |
 | 1   | Hero                           | `#hero`               | existing |
-| 2   | Christmas Special              | `#christmas-videos`   | **NEW**  |
+| 2   | 🎄 Christmas Special 🎄        | `#christmas-videos`   | **NEW**  |
 | 3   | About Negruta                  | `#negruta`            | existing |
 | 4   | 🎄 Christmas Bongo Cat 2023 🎄 | `#christmas-playlist` | **NEW**  |
 | 5   | Carousel                       | `#negruta-carousel`   | existing |
