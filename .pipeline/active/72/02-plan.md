@@ -2,8 +2,8 @@
 
 ## Files to change
 
-| File | Change |
-|------|--------|
+| File         | Change                                                                                              |
+| ------------ | --------------------------------------------------------------------------------------------------- |
 | `index.html` | Insert 2 `<li><a>` entries in the side-panel Quick Links `<ul>` (after line 356 and after line 357) |
 
 No changes to `style.css`, `js/side-panel.js`, or any other file.

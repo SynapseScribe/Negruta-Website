@@ -14,18 +14,18 @@ Add two new entries to the Quick Links menu (the `.side-panel` that slides in fr
 
 ## Final menu order
 
-| # | Label | Target | Status |
-|---|-------|--------|--------|
-| 1 | Hero | `#hero` | existing |
-| 2 | Christmas Special | `#christmas-videos` | **NEW** |
-| 3 | About Negruta | `#negruta` | existing |
-| 4 | 🎄 Christmas Bongo Cat 2023 🎄 | `#christmas-playlist` | **NEW** |
-| 5 | Carousel | `#negruta-carousel` | existing |
-| 6 | Negruta's Friends | `#friends` | existing |
-| 7 | Top News | `#top-cat-news` | existing |
-| 8 | Negruta's Adventures | `#cat-game` | existing |
-| 9 | Meow Translator | `#meow-translator` | existing |
-| 10 | Contact Us | `#contact-form` | existing |
+| #   | Label                          | Target                | Status   |
+| --- | ------------------------------ | --------------------- | -------- |
+| 1   | Hero                           | `#hero`               | existing |
+| 2   | Christmas Special              | `#christmas-videos`   | **NEW**  |
+| 3   | About Negruta                  | `#negruta`            | existing |
+| 4   | 🎄 Christmas Bongo Cat 2023 🎄 | `#christmas-playlist` | **NEW**  |
+| 5   | Carousel                       | `#negruta-carousel`   | existing |
+| 6   | Negruta's Friends              | `#friends`            | existing |
+| 7   | Top News                       | `#top-cat-news`       | existing |
+| 8   | Negruta's Adventures           | `#cat-game`           | existing |
+| 9   | Meow Translator                | `#meow-translator`    | existing |
+| 10  | Contact Us                     | `#contact-form`       | existing |
 
 ## Scope
 
