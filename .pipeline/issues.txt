@@ -33,4 +33,4 @@
 67 - [Pipeline][FEATURE] Add snowflakes to the page - CLOSED
 68 - [Pipeline][FEATURE] Christmas video carousel (ComfyUI-generated videos) - CLOSED
 69 - [Pipeline][FEATURE] Christmas songs playlist - CLOSED
-72 - [Pipeline][FEATURE] Quick links menu section: Christmas Special carousel + Bongo Cat 2023 videos - OPEN
+72 - [Pipeline][FEATURE] Quick links menu section: Christmas Special carousel + Bongo Cat 2023 videos - Completed ok (Closed)

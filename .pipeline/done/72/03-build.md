@@ -13,6 +13,10 @@ No CSS/JS changes required for the feature itself (investigate stage confirmed p
 
 - "Christmas Special" quick-link label updated to "🎄 Christmas Special 🎄" to match the Bongo Cat link style (commit on same branch/PR).
 
+## Follow-up tweak 2 (side panel width, found during user testing)
+
+- `style.css` `.side-panel`: fixed `width: 200px` → `width: max-content; max-width: min(90vw, 420px)` so the long 🎄 labels fit cleanly; capped so very long labels wrap instead of overflowing the viewport horizontally.
+
 ## Commit
 
 - Branch: `pipeline/72-christmas-quicklinks`

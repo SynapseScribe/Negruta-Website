@@ -326,7 +326,11 @@ footer {
 .side-panel {
   position: absolute;
   right: 0;
-  width: 200px;
+  /* Adapts to the longest label (max-content ignores the 40px container,
+     which would break fit-content); capped so very long labels wrap
+     instead of overflowing the viewport horizontally. */
+  width: max-content;
+  max-width: min(90vw, 420px);
   background-color: var(--card-bg);
   border: 2px solid var(--accent);
   border-right: none;
