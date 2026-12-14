@@ -7,6 +7,7 @@ Original issue asked for an animated GIF of a black cat with a red hat scratchin
 ## Files changed
 
 ### `index.html`
+
 - New `<section class="carousel-section" id="christmas-special">` inserted between the `.about` section and the music carousel (i.e. immediately before "Why we love Negruta").
 - Reuses the existing carousel structure/classes (`.carousel`, `.carousel-viewport`, `.carousel-track`, `.carousel-slide`, `.carousel-nav`, `.carousel-dots`, `data-carousel`) — zero new layout CSS.
 - 4 `<video>` slides in user-chosen order, `LTX-2.5_i2v_00017_.mp4` first (featured):
@@ -19,6 +20,7 @@ Original issue asked for an animated GIF of a black cat with a red hat scratchin
 - `data-video="assets/video/christmas_special/<file>.mp4"` on each slide — the generic hook the carousel reads.
 
 ### `js/carousel.js`
+
 - Generalized the music-specific carousel into a reusable component:
   - Reads `data-video` from slides; a slide with `data-video` becomes a video slide, otherwise an iframe slide (music carousel unchanged in behavior).
   - `updateControls()` now toggles `video.controls` on the active slide and pauses/plays videos (active plays, others pause + reset to frame 0).
@@ -28,6 +30,7 @@ Original issue asked for an animated GIF of a black cat with a red hat scratchin
 - `init()` scans `document.querySelectorAll('[data-carousel]')` — both carousels initialize independently; no cross-talk (each observer/callback closes over its own track/slides).
 
 ### `style.css`
+
 - New rule: `.video-slide video { width: 100%; height: auto; display: block; background: var(--card-bg); }`
   - `width: 100%` + `height: auto` keeps the native 1344x768 aspect inside the existing fixed-height (500px / mobile 70vw / 85vw) `.carousel-slide` box — same letterbox behavior as the music iframes, no new layout rules.
 - No changes to existing carousel/theme/responsive rules.
