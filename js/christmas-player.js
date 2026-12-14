@@ -36,7 +36,7 @@
   function initPlayer() {
     if (player || !window.YT || !window.YT.Player) return;
 
-    player = new YT.Player(iframe, {
+    player = new window.YT.Player(iframe, {
       events: {
         onReady: applyEmbed
       }
