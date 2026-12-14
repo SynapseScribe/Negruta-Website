@@ -1,33 +1,34 @@
-61 - [Pipeline][FEATURE] Full-screen functionality for the game - CLOSED
-59 - [Pipeline][FEATURE] Parallax scrolling layers for grass, trees, and moon - CLOSED
-55 - [Pipeline][FEATURE] Standardize caching mechanism for all game objects via offscreen canvas - CLOSED
-50 - [Pipeline][BUG] Cancel animation loop on game over instead of letting it spin - CLOSED
-49 - [Pipeline][BUG] Replace splice() in hot path with more efficient array removal - CLOSED
-48 - [Pipeline][FEATURE] Cache static background (gradient, moon, celestial) to offscreen canvas - CLOSED
-47 - [Pipeline][FEATURE] Batch grass rendering into pre-rendered ground strips - CLOSED
-46 - [Pipeline][FEATURE] Adapt canvas resolution to device pixel ratio and screen size - CLOSED
-41 - [Pipeline] Replace alert() with inline error for game name validation - CLOSED
-40 - [Pipeline] Replace alert() with dialog overlay for game over screen - CLOSED
-39 - [Pipeline] Replace alert() with pop bubble in floating cats - CLOSED
-38 - [Pipeline] Replace alert() with inline success message in contact form - CLOSED
-25 - [Pipeline] Remove trailing comma in Math.min() call - CLOSED
-24 - [Pipeline] Cap localStorage high scores to prevent unbounded growth - CLOSED
-23 - [Pipeline] Optimize O(n²) grass rendering in game loop - CLOSED
-22 - [Pipeline] Fix displayScores() not called on page load - CLOSED
-21 - [Pipeline] Obstacle minGap clamps to 68 frames at high scores, causing near-impossible density - CLOSED
-20 - [Pipeline] Fix syntax error in dblclick event listener (line 601) - CLOSED
-19 - [Pipeline] Dead code: groundY variable assigned but never read - CLOSED
-18 - [Pipeline] No touch event support — game unplayable on mobile - CLOSED
-17 - [Pipeline] Grass recycling uses O(n) scan on every frame item recycle - CLOSED
-16 - [Pipeline] Auto-jump increments jumpCount unboundedly, can lock player out of jumping - CLOSED
-15 - [Pipeline] Code quality: Duplicate entries in COLLECTIBLE_TYPES array - CLOSED
-14 - [Pipeline] Code quality: Redundant nextObstacleFrame > 0 check - CLOSED
-13 - [Pipeline] Optimization: Unbounded emoji render caches grow indefinitely - CLOSED
-12 - [Pipeline] Performance: O(n²) grass recycling via Math.max spread - CLOSED
-11 - [Pipeline] Bug: Dead code in obstacle spacing logic (minGap always 680) - CLOSED
-10 - [Pipeline] Bug: jumpCount not reset in resetGame() - CLOSED
 1 - [Pipeline] #1 - Add a toggle for dark theme - CLOSED
-30 - fix: remove redundant nextObstacleFrame > 0 check - CLOSED
+10 - [Pipeline] Bug: jumpCount not reset in resetGame() - CLOSED
+11 - [Pipeline] Bug: Dead code in obstacle spacing logic (minGap always 680) - CLOSED
+12 - [Pipeline] Performance: O(n²) grass recycling via Math.max spread - CLOSED
+13 - [Pipeline] Optimization: Unbounded emoji render caches grow indefinitely - CLOSED
+14 - [Pipeline] Code quality: Redundant nextObstacleFrame > 0 check - CLOSED
+15 - [Pipeline] Code quality: Duplicate entries in COLLECTIBLE_TYPES array - CLOSED
+16 - [Pipeline] Auto-jump increments jumpCount unboundedly, can lock player out of jumping - CLOSED
+17 - [Pipeline] Grass recycling uses O(n) scan on every frame item recycle - CLOSED
+18 - [Pipeline] No touch event support — game unplayable on mobile - CLOSED
+19 - [Pipeline] Dead code: groundY variable assigned but never read - CLOSED
+20 - [Pipeline] Fix syntax error in dblclick event listener (line 601) - CLOSED
+21 - [Pipeline] Obstacle minGap clamps to 68 frames at high scores, causing near-impossible density - CLOSED
+22 - [Pipeline] Fix displayScores() not called on page load - CLOSED
+23 - [Pipeline] Optimize O(n²) grass rendering in game loop - CLOSED
+24 - [Pipeline] Cap localStorage high scores to prevent unbounded growth - CLOSED
+25 - [Pipeline] Remove trailing comma in Math.min() call - CLOSED
+38 - [Pipeline] Replace alert() with inline success message in contact form - CLOSED
+39 - [Pipeline] Replace alert() with pop bubble in floating cats - CLOSED
+40 - [Pipeline] Replace alert() with dialog overlay for game over screen - CLOSED
+41 - [Pipeline] Replace alert() with inline error for game name validation - CLOSED
+46 - [Pipeline][FEATURE] Adapt canvas resolution to device pixel ratio and screen size - CLOSED
+47 - [Pipeline][FEATURE] Batch grass rendering into pre-rendered ground strips - CLOSED
+48 - [Pipeline][FEATURE] Cache static background (gradient, moon, celestial) to offscreen canvas - CLOSED
+49 - [Pipeline][BUG] Replace splice() in hot path with more efficient array removal - CLOSED
+50 - [Pipeline][BUG] Cancel animation loop on game over instead of letting it spin - CLOSED
+53 - [Pipeline] Replace splice() in hot path with O(1) swap-and-pop - CLOSED
+55 - [Pipeline][FEATURE] Standardize caching mechanism for all game objects via offscreen canvas - CLOSED
+59 - [Pipeline][FEATURE] Parallax scrolling layers for grass, trees, and moon - CLOSED
+61 - [Pipeline][FEATURE] Full-screen functionality for the game - CLOSED
+63 - [Pipeline][FEATURE] Full screen functionality for game - CLOSED
 65 - [Pipeline][FEATURE] Global cross-device leaderboard via GitHub Actions workflow dispatch - OPEN
 67 - [Pipeline][FEATURE] Add snowflakes to the page - CLOSED
 68 - [Pipeline][FEATURE] Christmas video carousel (ComfyUI-generated videos) - CLOSED
