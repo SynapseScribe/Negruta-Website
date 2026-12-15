@@ -1053,3 +1053,21 @@ footer {
 .corner-gif-right {
   right: 0;
 }
+
+/* Cat scratch effect (js/scratch-trails.js): while the mouse button is
+   held on the background, swap the mouse cursor for a paw emoji and
+   suppress text selection. The trail canvas overlays everything. */
+body.scratching,
+body.scratching * {
+  cursor: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32'><text y='28' font-size='28'>🐾</text></svg>") 16 16, auto !important;
+  user-select: none;
+  -webkit-user-select: none;
+}
+#scratch-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 10000;
+}
