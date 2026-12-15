@@ -1028,3 +1028,27 @@ footer {
   flex-shrink: 0;
   height: auto;
 }
+
+/* Corner GIF decorations (assets/gifs/negruta_xmas.gif), flush against
+   the top-left and top-right edges of the page (the right one sits next
+   to the scrollbar). Absolutely positioned at the document origin so
+   they stay within the header and scroll away with it. Height matches
+   the header content box (--corner-gif-h, kept in sync by
+   js/corner-gifs.js) so the gold border-bottom band stays visible;
+   width follows the GIF's native aspect ratio. pointer-events: none so
+   they never block clicks. */
+.corner-gif {
+  position: absolute;
+  top: 0;
+  height: var(--corner-gif-h, 10rem);
+  width: auto;
+  z-index: 1;
+  pointer-events: none;
+  user-select: none;
+}
+.corner-gif-left {
+  left: 0;
+}
+.corner-gif-right {
+  right: 0;
+}
