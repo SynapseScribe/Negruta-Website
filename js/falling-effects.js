@@ -27,6 +27,7 @@
       maxOpacity = null,
       driftVar = null,
       driftPx = 0,
+      windDrift = false,
       jiggle = null
     } = config;
 
@@ -46,10 +47,12 @@
         ).toFixed(2);
       }
       if (driftVar) {
-        el.style.setProperty(
-          driftVar,
-          `${-driftPx + Math.random() * 2 * driftPx}px`
-        );
+        // windDrift: one-directional drift, so the whole layer tilts like a
+        // breeze blowing; default: symmetric random drift per flake.
+        const drift = windDrift
+          ? driftPx * (0.4 + Math.random() * 0.6)
+          : -driftPx + Math.random() * 2 * driftPx;
+        el.style.setProperty(driftVar, `${drift.toFixed(1)}px`);
       }
 
       const duration =
@@ -105,12 +108,13 @@
     maxFontSize: 2.6
   });
 
-  // Ambient snowfall (#67)
+  // Ambient snowfall (#67). windDrift + driftPx give the whole layer a
+  // consistent diagonal tilt, like a breeze blowing the flakes sideways.
   createFallingLayer({
     containerSelector: ".snowfall",
     className: "flake",
     glyphs: ["❄", "❅", "❆"],
-    count: 30,
+    count: 60,
     minDuration: 7,
     maxDuration: 15,
     minFontSize: 0.7,
@@ -118,7 +122,8 @@
     minOpacity: 0.6,
     maxOpacity: 0.95,
     driftVar: "--snow-drift",
-    driftPx: 60,
+    driftPx: 300,
+    windDrift: true,
     jiggle: { minPx: 6, maxPx: 18, minPeriod: 4, maxPeriod: 8 }
   });
 })();
