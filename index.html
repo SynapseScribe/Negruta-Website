@@ -289,10 +289,45 @@ Error with Permissions-Policy header: Unrecognized feature: 'attribution-reporti
       </section>
 
       <section class="cat-jokes" id="cat-jokes">
-        <img
-          src="assets/images/joke_cats.jpeg"
-          alt="Pawnny Cat Jokes: three cartoon cats on a stage under empty speech bubbles"
-        >
+        <div class="cat-jokes-stage">
+          <img
+            src="assets/images/joke_cats.jpeg"
+            alt="Pawnny Cat Jokes: three cartoon cats on a stage under speech bubbles"
+          >
+          <button
+            type="button"
+            class="cat-hotspot cat-hotspot-orange"
+            data-cat="0"
+            aria-label="Click the orange cat to hear a joke"
+          ></button>
+          <button
+            type="button"
+            class="cat-hotspot cat-hotspot-white"
+            data-cat="1"
+            aria-label="Click the white cat to hear a joke"
+          ></button>
+          <button
+            type="button"
+            class="cat-hotspot cat-hotspot-gray"
+            data-cat="2"
+            aria-label="Click the gray cat to hear a joke"
+          ></button>
+          <div
+            class="joke-bubble joke-bubble-orange"
+            id="joke-bubble-0"
+            role="status"
+          ></div>
+          <div
+            class="joke-bubble joke-bubble-white"
+            id="joke-bubble-1"
+            role="status"
+          ></div>
+          <div
+            class="joke-bubble joke-bubble-gray"
+            id="joke-bubble-2"
+            role="status"
+          ></div>
+        </div>
       </section>
 
       <section class="cat-game" id="cat-game">
@@ -407,6 +442,7 @@ Error with Permissions-Policy header: Unrecognized feature: 'attribution-reporti
 
     <script src="js/global.js"></script>
     <script src="js/cat-news.js"></script>
+    <script src="js/cat-jokes.js"></script>
     <script src="js/theme-toggle.js"></script>
     <script src="js/side-panel.js"></script>
     <script src="js/translator.js"></script>

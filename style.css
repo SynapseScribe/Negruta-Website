@@ -306,6 +306,103 @@ main {
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
 }
 
+/* Stage wrapper: positioning context + container query context so bubble
+   text scales with the photo at every viewport */
+.cat-jokes-stage {
+  position: relative;
+  max-width: 600px;
+  margin: 0 auto;
+  container-type: inline-size;
+}
+
+/* Transparent clickable overlays, one per cat (cat + its speech bubble) */
+.cat-hotspot {
+  position: absolute;
+  background: transparent;
+  border: none;
+  border-radius: 12px;
+  padding: 0;
+  cursor: pointer;
+}
+.cat-hotspot:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+.cat-hotspot:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+.cat-hotspot-orange {
+  left: 1%;
+  top: 26%;
+  width: 34%;
+  height: 62%;
+}
+.cat-hotspot-white {
+  left: 29%;
+  top: 19%;
+  width: 36%;
+  height: 68%;
+}
+.cat-hotspot-gray {
+  left: 62%;
+  top: 24%;
+  width: 37%;
+  height: 64%;
+}
+
+/* Joke text overlays sitting inside the drawn speech-bubble ovals */
+.joke-bubble {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  pointer-events: none;
+  overflow: hidden;
+  font-size: 0.75rem;
+  font-size: 2cqw;
+  line-height: 1.3;
+}
+.joke-bubble-orange {
+  left: 5%;
+  top: 29%;
+  width: 28%;
+  height: 18%;
+}
+.joke-bubble-white {
+  left: 32%;
+  top: 22%;
+  width: 29%;
+  height: 17%;
+}
+.joke-bubble-gray {
+  left: 65%;
+  top: 27%;
+  width: 28%;
+  height: 17%;
+}
+.joke-bubble-pop {
+  animation: joke-bubble-pop 0.25s ease-out;
+}
+@keyframes joke-bubble-pop {
+  0% {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .joke-bubble-pop {
+    animation: none;
+  }
+}
+
 footer {
   text-align: center;
   padding: 2rem 0;
