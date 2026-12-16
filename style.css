@@ -359,6 +359,9 @@ main {
   text-align: center;
   pointer-events: none;
   overflow: hidden;
+  /* The speech-bubble ovals are white artwork in every theme, so the joke
+     text must stay dark regardless of the active theme. */
+  color: #1a1a1a;
   font-size: 0.75rem;
   font-size: 2cqw;
   line-height: 1.3;

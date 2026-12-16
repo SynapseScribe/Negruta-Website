@@ -21,3 +21,7 @@
 
 - Prettier reformatted two pre-existing `cursor:` rules in `style.css` during `npm run format`; reverted that unrelated churn (same policy as #80) so the diff stays scoped.
 - Bubble text scales proportionally with the photo at every breakpoint (`cqw`), so nothing clips at any width; on phones the text is small but proportional — consistent with the #78 decision "keep the section as one image, scaled down on small screens".
+
+## Fix (user review 2026-12-16)
+
+- User reported joke text "barely visible / transparent" in the dark theme: the bubble text inherited `var(--text)` (`#f4f4f4` in dark mode) while the speech-bubble ovals are white artwork in every theme → light-on-white. Fixed by pinning `.joke-bubble { color: #1a1a1a; }` so the joke text is always dark on the white ovals, theme-independent.
