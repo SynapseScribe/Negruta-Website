@@ -2,13 +2,14 @@
 
 ## Execution Order
 
-- #78 cat jokes feature (epic): #79 DONE (2026-12-16) -> work #80 -> #81; #81 depends on #79 (done) + #80.
+- #78 cat jokes feature (epic): #79 DONE (2026-12-16) -> #80 DONE (2026-12-16) -> work #81; #81 depends on #79 (done) + #80 (done).
 
 ## Dependencies
 
 - #67 snowflakes, #68 cat GIF, #69 Christmas playlist: all independent of each other, no cross-dependencies.
-- #78 (epic) cat jokes: #79 (joke list) DONE 2026-12-16 — assets/lists/cat-jokes.json; #80 (placeholder section + photo) independent; #81 (click mechanism: random joke bubble + meow sound) depends on #79 (done) + #80.
+- #78 (epic) cat jokes: #79 (joke list) DONE 2026-12-16 — assets/lists/cat-jokes.json; #80 (placeholder section + photo) DONE 2026-12-16; #81 (click mechanism: random joke bubble + meow sound) depends on #79 (done) + #80 (done).
 
 ## Notes
 
 - #79 completed 2026-12-16: 29-joke pool at assets/lists/cat-jokes.json, schema {id,text,source,added}, extensible for future internet-sourced jokes.
+- #80 completed 2026-12-16: cat-jokes placeholder section (index.html + style.css) with assets/images/joke_cats.jpeg; empty speech bubbles await #81 joke injection.
