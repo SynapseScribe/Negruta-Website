@@ -7,7 +7,7 @@ Date: 2026-12-16
 | Check | Result |
 | --- | --- |
 | `npm run lint` (eslint) | PASS (exit 0, no errors) |
-| `npx prettier --check data/cat-jokes.json` | PASS |
+| `npx prettier --check assets/lists/cat-jokes.json` | PASS |
 | JSON parses (`ConvertFrom-Json`) | PASS |
 | Count within 20-30 | PASS — 29 jokes |
 | Duplicate jokes (case-insensitive group check) | PASS — 0 duplicates |

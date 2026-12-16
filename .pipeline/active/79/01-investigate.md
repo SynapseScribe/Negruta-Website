@@ -6,8 +6,8 @@ Date: 2026-12-16
 
 ### Data conventions in this repo
 
-- Static data lives in `data/` as bare JSON arrays (e.g. `data/cat-news.json`), consumed client-side via `fetch("data/...")` (see `js/cat-news.js`).
-- Machine-generated data (`cat-news.json`) is written by a Node script (`js/fetch-cat-news.js`) in CI. Joke data is hand-curated once, so a static JSON file is the right fit.
+- Curated static lists live in `assets/lists/` as bare JSON arrays (`meow-sounds.json`, `negruta-images.json` — arrays of asset paths). User decision (2026-12-16): the jokes pool belongs here, alongside `meow-sounds.json` which #81 will also consume.
+- Machine-generated feed data lives in `data/` (`cat-news.json`, written by `js/fetch-cat-news.js` in CI), consumed via `fetch("data/...")` (see `js/cat-news.js`).
 - No existing jokes data anywhere in the repo (grep for "joke" only hits pipeline specs).
 
 ### Offline AI model
@@ -26,4 +26,4 @@ Date: 2026-12-16
 
 ## Conclusion
 
-Deliverable is one new file `data/cat-jokes.json` with an extensible schema (see 02-plan.md). No HTML/CSS/JS changes required for this issue.
+Deliverable is one new file `assets/lists/cat-jokes.json` with an extensible schema (see 02-plan.md). No HTML/CSS/JS changes required for this issue.

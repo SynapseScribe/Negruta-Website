@@ -4,7 +4,7 @@ Date: 2026-12-16
 
 ## What was built
 
-- **`data/cat-jokes.json`** (new): 29 short cat jokes in the agreed schema:
+- **`assets/lists/cat-jokes.json`** (new): 29 short cat jokes in the agreed schema:
   `{ id, text, source, added }` — bare JSON array matching the `data/cat-news.json` convention.
   - `source`: `"offline-ai-model"` for all 29; future internet-sourced jokes append with `source` = URL or `"internet:<site>"` — no rework needed.
   - `added`: `"2026-12-16"`.

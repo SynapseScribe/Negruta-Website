@@ -4,15 +4,15 @@ Date: 2026-12-16
 
 ## Files
 
-| File                  | Action     | Purpose                                              |
-| --------------------- | ---------- | ---------------------------------------------------- |
-| `data/cat-jokes.json` | **create** | The joke pool (20-30 short jokes), extensible schema |
+| File                          | Action     | Purpose                                              |
+| ----------------------------- | ---------- | ---------------------------------------------------- |
+| `assets/lists/cat-jokes.json` | **create** | The joke pool (20-30 short jokes), extensible schema |
 
 No HTML/CSS/JS changes for this issue — UI wiring is #80 (section markup) and #81 (click mechanism).
 
 ## Data schema (extensible by design)
 
-Bare JSON array, matching the `data/cat-news.json` convention:
+Bare JSON array (same folder convention as `assets/lists/meow-sounds.json` / `negruta-images.json`):
 
 ```json
 [
