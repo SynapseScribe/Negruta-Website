@@ -287,6 +287,25 @@ main {
   text-decoration: underline;
 }
 
+.cat-jokes {
+  background-color: var(--card-bg);
+  padding: 2rem;
+  border-radius: 15px;
+  margin-top: 3rem;
+  border: 1px solid var(--accent);
+  transition: background-color var(--transition-speed);
+  text-align: center;
+}
+
+.cat-jokes img {
+  width: 100%;
+  max-width: 600px;
+  height: auto;
+  border-radius: 15px;
+  border: 2px solid #d4af37;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
 footer {
   text-align: center;
   padding: 2rem 0;
