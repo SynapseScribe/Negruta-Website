@@ -29,14 +29,9 @@
   6.4 Don't pull changes without asking first, except for the cat-news case: the cat-news CI bot commits directly to master ("chore: update cat news feed [skip ci]") on its own schedule; if it lands mid-work, my master push gets rejected as non-fast-forward. Fix (approved 2026-12-13): git pull origin master --no-edit then push. Do NOT rebase master onto origin in this case - rebasing rewrites the PR head commit SHA, making it unreachable from master, which prevents GitHub from auto-marking the PR merged and auto-closing the issue.
 
 - 7.0 PIPELINE SYSTEM
-  7.1 Trigger: user asks to create GitHub issue(s) for task(s), or uses a pipeline command ("work on issue <#>", "work on the next issue", "abort issue <#>", "delete issue <#>", "lookin crispy") → load the `pipeline` skill (.opencode/skill/pipeline/SKILL.md) and follow it exactly. All pipeline rules (7.2-7.17: issue creation, branches, stage files, PR flow, merge) live in that skill; rule numbering there matches references elsewhere (eg. 9.2 → 7.11).
+  7.1 Trigger: user asks to create GitHub issue(s) for task(s), or uses a pipeline command ("work on issue <#>", "work on the next issue", "abort issue <#>", "delete issue <#>", "lookin crispy") → load the `pipeline` skill (.opencode/skills/pipeline/SKILL.md) and follow it exactly. All pipeline rules (7.2-7.17: issue creation, branches, stage files, PR flow, merge) live in that skill; rule numbering there matches references elsewhere (eg. 8.2 → 7.11).
 
-- 8.0 GRAPHIFY
-
-  8.1 This project has a knowledge graph at graphify-out/ with god nodes, community structure, and cross-file relationships.
-  8.2 For codebase questions, `/graphify`, or after modifying code → load the `graphify` skill (.opencode/skill/graphify/SKILL.md) and follow it (graphify query/path/explain; run `graphify update .` after code changes).
-
-- 9.0 SELF-IMPROVEMENT RULES
-  9.1 This (9.X) is the only section where you (the AI model) are allowed to modify/create lines in this file (AGENTS.md).
-  9.2 GitHub auto-marks a PR as MERGED (and closes issues linked via "Fixes #N") as soon as the PR's head commit becomes reachable from the base branch - even when pushed directly to master instead of merged via the PR UI. So the 7.11 flow closes issues automatically; verify with gh pr view <#> --json state and gh issue view <#> --json state after pushing master.
-  9.3 Prettier reformats markdown files: an unescaped backtick in a rule line opens an unclosed inline-code span, making prettier strip the indent of the following line. AGENTS.md is protected via .prettierignore; if other .md files get mangled by prettier, check for unbalanced backticks per line first.
+- 8.0 SELF-IMPROVEMENT RULES
+  8.1 This (8.X) is the only section where you (the AI model) are allowed to modify/create lines in this file (AGENTS.md).
+  8.2 GitHub auto-marks a PR as MERGED (and closes issues linked via "Fixes #N") as soon as the PR's head commit becomes reachable from the base branch - even when pushed directly to master instead of merged via the PR UI. So the 7.11 flow closes issues automatically; verify with gh pr view <#> --json state and gh issue view <#> --json state after pushing master.
+  8.3 Prettier reformats markdown files: an unescaped backtick in a rule line opens an unclosed inline-code span, making prettier strip the indent of the following line. AGENTS.md is protected via .prettierignore; if other .md files get mangled by prettier, check for unbalanced backticks per line first.
