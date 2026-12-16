@@ -2,12 +2,11 @@
 
 ## Execution Order
 
+- #78 cat jokes feature (epic): work #79 -> #80 -> #81; #81 depends on #79 + #80.
 
 ## Dependencies
 
 - #67 snowflakes, #68 cat GIF, #69 Christmas playlist: all independent of each other, no cross-dependencies.
-
-
+- #78 (epic) cat jokes: #79 (joke list) and #80 (placeholder section + photo) are independent; #81 (click mechanism: random joke bubble + meow sound) depends on both.
 
 ## Notes
-
