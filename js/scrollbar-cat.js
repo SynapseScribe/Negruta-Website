@@ -9,7 +9,6 @@
   ).matches;
 
   let catEl = null;
-  let moonEl = null;
   let sparkles = [];
   const MAX_SPARKLES = 20;
 
@@ -22,17 +21,11 @@
     catEl.setAttribute("aria-hidden", "true");
     document.body.appendChild(catEl);
 
-    // Create moon element (positioned at ~60% down the scrollbar)
-    moonEl = document.createElement("div");
-    moonEl.className = "scrollbar-moon";
-    moonEl.setAttribute("aria-hidden", "true");
-    document.body.appendChild(moonEl);
-
     updatePositions();
   }
 
   function updatePositions() {
-    if (!catEl || !moonEl) return;
+    if (!catEl) return;
 
     const scrollTop = window.scrollY || document.documentElement.scrollTop;
     const scrollHeight =
@@ -44,14 +37,9 @@
       window.innerWidth - document.documentElement.clientWidth;
 
     // Position the cat on the right edge, aligned with scrollbar
-    const catY = scrollProgress * (window.innerHeight - 32);
+    const catY = scrollProgress * (window.innerHeight - 24);
     catEl.style.top = `${catY}px`;
     catEl.style.right = `${scrollbarWidth}px`;
-
-    // Position the moon at ~60% down (static position relative to viewport)
-    const moonY = window.innerHeight * 0.6;
-    moonEl.style.top = `${moonY}px`;
-    moonEl.style.right = `${scrollbarWidth}px`;
   }
 
   function createSparkle() {
