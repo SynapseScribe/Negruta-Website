@@ -168,10 +168,48 @@ if (floatingCats.length > 0) {
   const shuffledFacts = [...catFacts].sort(() => Math.random() - 0.5);
   let factIndex = 0;
 
-  floatingCats.forEach((cat) => {
-    cat.style.left = `${Math.random() * 95}%`;
-    cat.style.top = `${Math.random() * 95}vh`;
+  // Give each cat its own cell in a viewport-sized grid so cats can never
+  // overlap each other, even on small screens. Random jitter within the
+  // cell keeps the placement looking organic.
+  function placeCats() {
+    const count = floatingCats.length;
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
 
+    // Minimum cell width: comfortably fits the 2.5rem emoji glyphs (~40-48px).
+    // Rows follow from the cat count, so cells are always at least ~96px tall
+    // on real devices - plenty of room for a 48px glyph.
+    const minCellW = 120;
+    const cols = Math.max(1, Math.min(count, Math.floor(vw / minCellW)));
+    const rows = Math.max(1, Math.ceil(count / cols));
+    const cellW = vw / cols;
+    const cellH = vh / rows;
+    const catSize = 48; // generous estimate of an emoji's width/height
+
+    floatingCats.forEach((cat, i) => {
+      const col = i % cols;
+      const row = Math.floor(i / cols);
+      const jitterX = Math.random() * Math.max(0, cellW - catSize);
+      const jitterY = Math.random() * Math.max(0, cellH - catSize);
+      cat.style.left = `${col * cellW + jitterX}px`;
+      cat.style.top = `${row * cellH + jitterY}px`;
+    });
+  }
+
+  placeCats();
+
+  // Re-place cats when the viewport width changes (e.g. phone rotation).
+  // Height-only changes (mobile address bar show/hide) are ignored.
+  let lastWidth = window.innerWidth;
+  let resizeTimer = null;
+  window.addEventListener("resize", () => {
+    if (window.innerWidth === lastWidth) return;
+    lastWidth = window.innerWidth;
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(placeCats, 200);
+  });
+
+  floatingCats.forEach((cat) => {
     const myFact = shuffledFacts[factIndex % shuffledFacts.length];
     factIndex++;
 
