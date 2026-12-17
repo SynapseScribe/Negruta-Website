@@ -206,6 +206,11 @@ main {
   color: #ff8c00;
 }
 
+/* Friends photos: keep the top of the frame (heads) visible when cropping */
+.friends .image-container img {
+  object-position: center top;
+}
+
 .carousel-container {
   position: relative;
   max-width: 800px;
