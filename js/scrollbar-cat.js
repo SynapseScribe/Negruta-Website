@@ -1,60 +1,82 @@
 (() => {
   "use strict";
 
-  // Night sky scrollbar with black cat (#85)
-  // Creates a cat overlay that follows scroll position with sparkle trail
+  // Night sky scrollbar with black cat (#85).
+  // Native scrollbars are hidden (style.css); this builds a fixed overlay
+  // that mimics one: a starry night-sky track, a crescent moon inside it,
+  // a thumb tracking the scroll position, and a black cat riding the
+  // track with a sparkle trail (Nyan-Cat style). Works identically in
+  // Chrome, Edge and Firefox because it is plain DOM, not scrollbar CSS.
 
   const reduceMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)"
   ).matches;
 
-  let catEl = null;
-  let sparkles = [];
+  let wrap = null;
+  let thumb = null;
+  let cat = null;
+  const sparkles = [];
   const MAX_SPARKLES = 20;
 
-  function createElements() {
-    if (catEl) return;
+  function build() {
+    wrap = document.createElement("div");
+    wrap.className = "night-scrollbar";
+    wrap.setAttribute("aria-hidden", "true");
 
-    // Create cat element
-    catEl = document.createElement("div");
-    catEl.className = "scrollbar-cat";
-    catEl.setAttribute("aria-hidden", "true");
-    document.body.appendChild(catEl);
+    const track = document.createElement("div");
+    track.className = "night-scrollbar-track";
 
-    updatePositions();
+    const moon = document.createElement("div");
+    moon.className = "night-scrollbar-moon";
+    moon.textContent = "🌙";
+
+    thumb = document.createElement("div");
+    thumb.className = "night-scrollbar-thumb";
+
+    cat = document.createElement("div");
+    cat.className = "scrollbar-cat";
+    cat.textContent = "🐈‍⬛";
+
+    wrap.append(track, moon, thumb, cat);
+    document.body.appendChild(wrap);
+    update();
   }
 
-  function updatePositions() {
-    if (!catEl) return;
+  function update() {
+    if (!wrap) return;
 
-    const scrollTop = window.scrollY || document.documentElement.scrollTop;
-    const scrollHeight =
-      document.documentElement.scrollHeight - window.innerHeight;
-    const scrollProgress = scrollHeight > 0 ? scrollTop / scrollHeight : 0;
+    const doc = document.documentElement;
+    const maxScroll = doc.scrollHeight - window.innerHeight;
+    const ratio =
+      maxScroll > 0 ? (window.scrollY || doc.scrollTop) / maxScroll : 0;
 
-    // Get scrollbar width (varies by browser)
-    const scrollbarWidth =
-      window.innerWidth - document.documentElement.clientWidth;
+    // Thumb height mirrors the viewport/content ratio; its top follows ratio.
+    const trackH = wrap.clientHeight;
+    const thumbH = Math.max(
+      40,
+      trackH * (window.innerHeight / doc.scrollHeight)
+    );
+    thumb.style.height = `${thumbH}px`;
+    thumb.style.top = `${ratio * (trackH - thumbH)}px`;
 
-    // Position the cat on the right edge, aligned with scrollbar
-    const catY = scrollProgress * (window.innerHeight - 24);
-    catEl.style.top = `${catY}px`;
-    catEl.style.right = `${scrollbarWidth}px`;
+    // Cat rides the track at the current scroll position, clamped inside.
+    const catH = cat.offsetHeight || 20;
+    const catTop = ratio * trackH - catH / 2;
+    cat.style.top = `${Math.min(Math.max(catTop, -catH / 2), trackH - catH / 2)}px`;
   }
 
-  function createSparkle() {
-    if (!catEl || reduceMotion) return;
+  function spawnSparkle() {
+    if (reduceMotion || !cat) return;
     if (sparkles.length >= MAX_SPARKLES) return;
 
     const sparkle = document.createElement("div");
     sparkle.className = "sparkle";
 
-    const rect = catEl.getBoundingClientRect();
-    const offsetX = (Math.random() - 0.5) * 12;
-    const offsetY = Math.random() * 15;
-
-    sparkle.style.left = `${rect.left + offsetX}px`;
-    sparkle.style.top = `${rect.top + offsetY}px`;
+    const rect = cat.getBoundingClientRect();
+    sparkle.style.left = `${rect.left - 4 - Math.random() * 14}px`;
+    sparkle.style.top = `${
+      rect.top + rect.height / 2 - 3 + (Math.random() - 0.5) * 16
+    }px`;
 
     document.body.appendChild(sparkle);
     sparkles.push(sparkle);
@@ -69,20 +91,20 @@
   let sparkleThrottle = 0;
 
   function onScroll() {
-    updatePositions();
+    update();
 
-    // Create sparkles when scrolling (throttled)
+    // Sparkle trail while scrolling (throttled).
     const now = Date.now();
     if (now - sparkleThrottle > 80) {
-      createSparkle();
+      spawnSparkle();
       sparkleThrottle = now;
     }
   }
 
   function init() {
-    createElements();
+    build();
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", updatePositions, { passive: true });
+    window.addEventListener("resize", update, { passive: true });
   }
 
   if (document.readyState === "loading") {
