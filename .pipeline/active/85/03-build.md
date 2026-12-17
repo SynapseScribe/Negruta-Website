@@ -47,5 +47,8 @@
 - `.side-panel`: `right: 0` -> `left: 0`, `border-right: none` ->
   `border-left: none`, hidden transform `translateX(100%)` ->
   `translateX(-100%)` (slides in from the left)
+- Follow-up: removed the 5px gap (`left: 5px` -> `left: 0`, dropped
+  `margin-left: 5px` on the paw) so the boxes are truly cut off flush
+  against the left edge
 
 No JS/HTML changes needed (side-panel.js is vertical-only).

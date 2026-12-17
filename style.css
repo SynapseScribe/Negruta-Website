@@ -443,7 +443,6 @@ footer {
   box-shadow:
     4px 0 6px rgba(0, 0, 0, 0.15),
     0 4px 6px rgba(0, 0, 0, 0.15);
-  margin-left: 5px;
   position: absolute;
   top: 55px;
   transition: top 0.3s ease;
@@ -511,7 +510,7 @@ footer {
   border-radius: 0 5px 0 0;
   box-shadow: 4px 0 6px rgba(0, 0, 0, 0.15);
   position: fixed;
-  left: 5px;
+  left: 0;
   top: 20px;
   z-index: 1001;
   transition:
