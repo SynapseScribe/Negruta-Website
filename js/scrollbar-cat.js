@@ -9,22 +9,30 @@
   ).matches;
 
   let catEl = null;
+  let moonEl = null;
   let sparkles = [];
-  const MAX_SPARKLES = 15;
+  const MAX_SPARKLES = 20;
 
-  function createCat() {
+  function createElements() {
     if (catEl) return;
 
+    // Create cat element
     catEl = document.createElement("div");
     catEl.className = "scrollbar-cat";
     catEl.setAttribute("aria-hidden", "true");
     document.body.appendChild(catEl);
 
-    updateCatPosition();
+    // Create moon element (positioned at ~60% down the scrollbar)
+    moonEl = document.createElement("div");
+    moonEl.className = "scrollbar-moon";
+    moonEl.setAttribute("aria-hidden", "true");
+    document.body.appendChild(moonEl);
+
+    updatePositions();
   }
 
-  function updateCatPosition() {
-    if (!catEl) return;
+  function updatePositions() {
+    if (!catEl || !moonEl) return;
 
     const scrollTop = window.scrollY || document.documentElement.scrollTop;
     const scrollHeight =
@@ -36,9 +44,14 @@
       window.innerWidth - document.documentElement.clientWidth;
 
     // Position the cat on the right edge, aligned with scrollbar
-    const yPos = scrollProgress * (window.innerHeight - 24);
-    catEl.style.top = `${yPos}px`;
+    const catY = scrollProgress * (window.innerHeight - 32);
+    catEl.style.top = `${catY}px`;
     catEl.style.right = `${scrollbarWidth}px`;
+
+    // Position the moon at ~60% down (static position relative to viewport)
+    const moonY = window.innerHeight * 0.6;
+    moonEl.style.top = `${moonY}px`;
+    moonEl.style.right = `${scrollbarWidth}px`;
   }
 
   function createSparkle() {
@@ -49,8 +62,8 @@
     sparkle.className = "sparkle";
 
     const rect = catEl.getBoundingClientRect();
-    const offsetX = (Math.random() - 0.5) * 8;
-    const offsetY = Math.random() * 10;
+    const offsetX = (Math.random() - 0.5) * 12;
+    const offsetY = Math.random() * 15;
 
     sparkle.style.left = `${rect.left + offsetX}px`;
     sparkle.style.top = `${rect.top + offsetY}px`;
@@ -68,20 +81,20 @@
   let sparkleThrottle = 0;
 
   function onScroll() {
-    updateCatPosition();
+    updatePositions();
 
     // Create sparkles when scrolling (throttled)
     const now = Date.now();
-    if (now - sparkleThrottle > 100) {
+    if (now - sparkleThrottle > 80) {
       createSparkle();
       sparkleThrottle = now;
     }
   }
 
   function init() {
-    createCat();
+    createElements();
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", updateCatPosition, { passive: true });
+    window.addEventListener("resize", updatePositions, { passive: true });
   }
 
   if (document.readyState === "loading") {
