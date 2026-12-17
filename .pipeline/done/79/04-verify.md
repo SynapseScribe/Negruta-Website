@@ -4,16 +4,16 @@ Date: 2026-12-16
 
 ## Checks
 
-| Check | Result |
-| --- | --- |
-| `npm run lint` (eslint) | PASS (exit 0, no errors) |
-| `npx prettier --check assets/lists/cat-jokes.json` | PASS |
-| JSON parses (`ConvertFrom-Json`) | PASS |
-| Count within 20-30 | PASS — 29 jokes |
-| Duplicate jokes (case-insensitive group check) | PASS — 0 duplicates |
-| Max joke length | PASS — 94 chars (speech-bubble friendly, target < 120) |
-| `id` unique + sequential 1-29 | PASS |
-| Uniform `source`/`added` fields | PASS |
+| Check                                              | Result                                                 |
+| -------------------------------------------------- | ------------------------------------------------------ |
+| `npm run lint` (eslint)                            | PASS (exit 0, no errors)                               |
+| `npx prettier --check assets/lists/cat-jokes.json` | PASS                                                   |
+| JSON parses (`ConvertFrom-Json`)                   | PASS                                                   |
+| Count within 20-30                                 | PASS — 29 jokes                                        |
+| Duplicate jokes (case-insensitive group check)     | PASS — 0 duplicates                                    |
+| Max joke length                                    | PASS — 94 chars (speech-bubble friendly, target < 120) |
+| `id` unique + sequential 1-29                      | PASS                                                   |
+| Uniform `source`/`added` fields                    | PASS                                                   |
 
 ## Browser compatibility / responsive impact
 
