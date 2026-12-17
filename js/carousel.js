@@ -16,51 +16,19 @@ function moveSlide(button, direction) {
   current = (current + direction + totalSlides) % totalSlides;
   slides.dataset.currentSlide = String(current);
   slides.style.transform = `translateX(-${current * 100}%)`;
-  syncVideos(carousel);
+  pauseInactiveVideos(carousel);
 }
 window.moveSlide = moveSlide;
 
-// --- Video autoplay for video carousels (issue #68) ---
-
-const prefersReducedMotion = window.matchMedia(
-  "(prefers-reduced-motion: reduce)"
-);
-let gestureRetryRegistered = false;
-
-function attemptPlay(video) {
-  if (prefersReducedMotion.matches) return;
-  const attempt = video.play();
-  if (attempt && typeof attempt.catch === "function") {
-    attempt.catch(scheduleGestureRetry);
-  }
-}
-
-// Autoplay can be blocked until a user gesture; retry after the first
-// pointerdown/keydown anywhere on the page.
-function scheduleGestureRetry() {
-  if (gestureRetryRegistered) return;
-  gestureRetryRegistered = true;
-  const retry = () => {
-    window.removeEventListener("pointerdown", retry);
-    window.removeEventListener("keydown", retry);
-    gestureRetryRegistered = false;
-    document.querySelectorAll(".carousel").forEach(syncVideos);
-  };
-  window.addEventListener("pointerdown", retry, { once: true });
-  window.addEventListener("keydown", retry, { once: true });
-}
-
-// Play only the active slide's videos, pause the rest.
-function syncVideos(carousel) {
+// Carousel videos never autoplay. When the slide changes, pause any video
+// that is no longer on screen so its audio doesn't keep playing in the
+// background. (js/bgm.js pauses the background music while videos play.)
+function pauseInactiveVideos(carousel) {
   const slides = carousel.querySelector(".carousel-slides");
   if (!slides) return;
-  const videos = slides.querySelectorAll("video");
-  if (videos.length === 0) return;
-
   const active = Number(slides.dataset.currentSlide || 0);
-  videos.forEach((video, i) => {
-    if (i === active) attemptPlay(video);
-    else video.pause();
+  slides.querySelectorAll("video").forEach((video, i) => {
+    if (i !== active) video.pause();
   });
 }
 
@@ -69,7 +37,6 @@ function initVideoCarousels() {
     const slides = carousel.querySelector(".carousel-slides");
     if (!slides) return;
     if (!slides.dataset.currentSlide) slides.dataset.currentSlide = "0";
-    syncVideos(carousel);
   });
 }
 

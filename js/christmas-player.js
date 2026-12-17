@@ -18,6 +18,21 @@
   iframe.src = embedUrl.toString();
 
   let player;
+  let ytWasPlaying = false;
+
+  // Pause the page's background music while the playlist plays and resume
+  // it when playback stops (js/bgm.js). YouTube re-fires state events
+  // during playback (e.g. buffering), so only act on transitions between
+  // playing and not playing.
+  function onPlayerStateChange(event) {
+    const state = event.data;
+    const isPlaying =
+      state === window.YT.PlayerState.PLAYING ||
+      state === window.YT.PlayerState.BUFFERING;
+    if (isPlaying === ytWasPlaying) return;
+    ytWasPlaying = isPlaying;
+    if (window.bgmVideoState) window.bgmVideoState(isPlaying);
+  }
 
   function applyEmbed() {
     if (!player) return;
@@ -38,7 +53,8 @@
 
     player = new window.YT.Player(iframe, {
       events: {
-        onReady: applyEmbed
+        onReady: applyEmbed,
+        onStateChange: onPlayerStateChange
       }
     });
   }
