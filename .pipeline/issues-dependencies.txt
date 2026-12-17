@@ -11,5 +11,6 @@
 
 ## Notes
 
+- #85 completed 2026-12-17: night-sky scrollbar (DOM overlay cat + sparkle trail), side panel mirrored to left edge. Stage files in .pipeline/done/85/.
 - #79 completed 2026-12-16: 29-joke pool at assets/lists/cat-jokes.json, schema {id,text,source,added}, extensible for future internet-sourced jokes.
 - #80 completed 2026-12-16: cat-jokes placeholder section (index.html + style.css) with assets/images/joke_cats.jpeg; empty speech bubbles await #81 joke injection.
