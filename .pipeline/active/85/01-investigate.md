@@ -41,3 +41,26 @@
 - The scrollbar width varies by browser and OS
 - The cat overlay should be positioned at the right edge, aligned with the scrollbar
 - On mobile, consider hiding the cat or making it smaller
+
+---
+
+## Round 2 (user feedback: header elements covered by scrollbar)
+
+### Problem
+
+The night-sky scrollbar DOM overlay (`.night-scrollbar`, fixed right edge,
+22px wide, z-index 9999) covers the right-edge header elements:
+
+- `.theme-toggle` (fixed, right: 5px, z-index 1001)
+- `.side-panel-trigger` / paw (inside `.side-panel-container`, z-index 1002)
+- `.side-panel` / Quick Links (slides in from the right edge)
+
+### Findings
+
+- `js/side-panel.js` positions elements only vertically (via `clientY`),
+  so mirroring to the left edge needs no JS changes.
+- `.side-panel-container` is hidden on mobile (<= 768px) via a media
+  query; that behavior is unchanged by the mirror.
+- Only `index.html` exists (single-page site), so one file set to change.
+- The mirror affects: `.side-panel-container`, `.side-panel-trigger`,
+  `.side-panel`, `.theme-toggle` in `style.css` only.

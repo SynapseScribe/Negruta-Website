@@ -42,3 +42,14 @@
 - The scrollbar styling uses WebKit pseudo-elements which are not standard but widely supported
 - Firefox has limited scrollbar customization (only color and width)
 - The cat overlay provides the visual effect on all browsers via JavaScript
+
+---
+
+## Round 2 Verification
+
+- `npm run lint` - PASSED (0 errors, 0 warnings)
+- `npm run format` - PASSED (style.css unchanged by prettier)
+- Mirror is CSS-only; `js/side-panel.js` vertical positioning unaffected
+- Mobile behavior unchanged (`.side-panel-container` still hidden <= 768px)
+- Quick Links panel now slides in from the left edge; boxes are flat on
+  the left (cut against the edge) and rounded on the right

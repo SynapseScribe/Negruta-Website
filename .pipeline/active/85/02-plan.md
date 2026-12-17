@@ -71,3 +71,33 @@ html {
 - Thumb: Glowing blue gradient (#4488ff to #88bbff)
 - Cat: Black silhouette with white star sparkles trailing behind
 - Moon: Yellow crescent moon decoration (can be added as a pseudo-element or background image on the track)
+
+---
+
+## Round 2 Plan: Mirror side panel system to the left edge
+
+User feedback: the scrollbar overlay covers the quick links and the two
+boxes (theme toggle, paw trigger). Move them to the left edge and mirror
+the boxes: rounded on the right, flat/cut on the left (opposite of before).
+
+### `style.css` changes only
+
+1. `.side-panel-container`: `right: 0` -> `left: 0`;
+   `align-items: flex-end` -> `flex-start`
+2. `.theme-toggle`: `right: 5px` -> `left: 5px`;
+   `border-radius: 5px 0 0 0` -> `0 5px 0 0` (round top-right instead of
+   top-left); `box-shadow: -4px 0 6px` -> `4px 0 6px` (shadow toward
+   content)
+3. `.side-panel-trigger` (paw): `margin-right: 5px` -> `margin-left: 5px`;
+   `border-radius: 0 0 0 5px` -> `0 0 5px 0` (round bottom-right);
+   `box-shadow: -4px 0 6px` -> `4px 0 6px`
+4. `.side-panel` (Quick Links): `right: 0` -> `left: 0`;
+   `border-right: none` -> `border-left: none`;
+   `transform: translateX(100%)` -> `translateX(-100%)` so it slides in
+   from the left edge
+
+### No JS changes
+
+- `js/side-panel.js` only sets vertical positions (`clientY`-driven),
+  unaffected by the horizontal mirror.
+- Mobile media query (`.side-panel-container { display: none }`) unchanged.

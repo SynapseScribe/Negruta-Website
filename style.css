@@ -416,17 +416,19 @@ footer {
   opacity: 0.6;
 }
 
-/* Side Panel */
+/* Side Panel (mirrored to the left edge: the night-sky scrollbar overlay
+   occupies the right edge, so the quick links and their boxes live on the
+   left now - flat/cut against the left edge, rounded on the right) */
 .side-panel-container {
   position: fixed;
-  right: 0;
+  left: 0;
   top: 0;
   width: 40px;
   height: 100vh;
   z-index: 1002;
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
+  align-items: flex-start;
 }
 .side-panel-trigger {
   width: 35px;
@@ -437,18 +439,18 @@ footer {
   line-height: 35px;
   font-size: 1.2rem;
   cursor: pointer;
-  border-radius: 0 0 0 5px;
+  border-radius: 0 0 5px 0;
   box-shadow:
-    -4px 0 6px rgba(0, 0, 0, 0.15),
+    4px 0 6px rgba(0, 0, 0, 0.15),
     0 4px 6px rgba(0, 0, 0, 0.15);
-  margin-right: 5px;
+  margin-left: 5px;
   position: absolute;
   top: 55px;
   transition: top 0.3s ease;
 }
 .side-panel {
   position: absolute;
-  right: 0;
+  left: 0;
   /* Adapts to the longest label (max-content ignores the 40px container,
      which would break fit-content); capped so very long labels wrap
      instead of overflowing the viewport horizontally. */
@@ -456,9 +458,9 @@ footer {
   max-width: min(90vw, 420px);
   background-color: var(--card-bg);
   border: 2px solid var(--accent);
-  border-right: none;
+  border-left: none;
   padding: 15px;
-  transform: translateX(100%);
+  transform: translateX(-100%);
   opacity: 0;
   transition:
     transform 0.3s ease,
@@ -495,7 +497,7 @@ footer {
   color: var(--accent);
 }
 
-/* Theme Toggle */
+/* Theme Toggle (mirrored to the left edge, see .side-panel-container) */
 .theme-toggle {
   width: 35px;
   height: 35px;
@@ -506,10 +508,10 @@ footer {
   font-size: 1.2rem;
   cursor: pointer;
   border: none;
-  border-radius: 5px 0 0 0;
-  box-shadow: -4px 0 6px rgba(0, 0, 0, 0.15);
+  border-radius: 0 5px 0 0;
+  box-shadow: 4px 0 6px rgba(0, 0, 0, 0.15);
   position: fixed;
-  right: 5px;
+  left: 5px;
   top: 20px;
   z-index: 1001;
   transition:

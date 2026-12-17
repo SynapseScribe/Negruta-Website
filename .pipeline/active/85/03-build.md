@@ -31,3 +31,21 @@
 - `style.css` - Added scrollbar and cat overlay styles
 - `js/scrollbar-cat.js` - New file for scroll tracking and animation
 - `index.html` - Added script tag
+
+---
+
+## Round 2: Mirror side panel system to the left edge
+
+### style.css
+
+- `.side-panel-container`: moved from `right: 0` to `left: 0`,
+  `align-items: flex-end` -> `flex-start`
+- `.theme-toggle`: `right: 5px` -> `left: 5px`,
+  `border-radius: 5px 0 0 0` -> `0 5px 0 0`, shadow `-4px` -> `4px`
+- `.side-panel-trigger`: `margin-right: 5px` -> `margin-left: 5px`,
+  `border-radius: 0 0 0 5px` -> `0 0 5px 0`, shadow `-4px` -> `4px`
+- `.side-panel`: `right: 0` -> `left: 0`, `border-right: none` ->
+  `border-left: none`, hidden transform `translateX(100%)` ->
+  `translateX(-100%)` (slides in from the left)
+
+No JS/HTML changes needed (side-panel.js is vertical-only).
