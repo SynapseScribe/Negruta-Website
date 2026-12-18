@@ -130,3 +130,12 @@ src }`); the MP3 tracks live in the existing `assets/audio/` folder.
     volume (~0.05 per mouse notch, magnitude-normalized for trackpads/line mode),
     clamped 0..1; the page must not scroll while the cursor is on the bar
     (`preventDefault`), but must scroll normally everywhere else.
+
+## Follow-up 4 (2026-12-18): play-button double-toggle
+
+13. The first pointerdown/keydown gesture only unmutes; it must not start
+    playback. Previously the unlock also resumed playback, so a single click on
+    the play button flipped state twice (unlock started audio, the click's own
+    toggle paused it again), making the button appear dead. Starting playback
+    stays under the explicit controls (play button / playlist entries), each of
+    which is itself a valid user gesture.

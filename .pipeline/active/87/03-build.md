@@ -120,3 +120,11 @@ true)`), which fires for non-bubbling events. `window.bgmVideoState` is still
   mouse notch = 0.05, trackpad change scales with scroll distance. Clamped 0..1;
   the range input value mirrors `audio.volume` so the thumb tracks the wheel.
 - `preventDefault` scoped to the bar: page scroll elsewhere is unaffected.
+
+## Follow-up 4 (2026-12-18): play-button double-toggle
+
+- `registerGestureUnlock` no longer calls `playMusic()` when audio is paused; the
+  unlock only clears `muted`. Playback starts exclusively from the play/pause button
+  or a playlist entry click, both user gestures, so `play()` runs with transient user
+  activation even in browsers that block all autoplay. Fixes the single-click-on-play
+  ending up paused (unlock started audio, the click's own toggle paused it again).

@@ -54,6 +54,14 @@ Temporary Playwright script (verify-87d.mjs, deleted after the run), Firefox 128
 - Wheel down returns to 0.5; clamps at 0 and 1.
 - `window.scrollY` unchanged while wheeling on the bar; wheel over the page body still scrolls (preventDefault scoped to the bar).
 
+## Follow-up 4 verification (play-button double-toggle)
+
+Temporary Playwright script (verify-87e.mjs, deleted after the run), Firefox 1280x800: **9/9 checks passed, 0 page errors.**
+
+- Emulated the fully-blocked load (audio paused): a single click on the play button now ends up playing (before: paused - the unlock started playback and the click's own toggle paused it again); button shows the pause icon; audio unmuted.
+- Toggle semantics intact: second click pauses, third click plays.
+- A gesture off the controls (body click) no longer starts playback from a paused state.
+
 ## Result
 
 PASS. The feature works as specified: seek bar + prev / play-pause / next buttons + hover-revealed vertical volume slider + playlist toggle, bottom-right, clear of the scrollbar, 80% deep-dark transparency, sticks on scroll, and the playlist appears above the seek bar in a matching transparent panel. Follow-up additions (hover-revealed playlist, always-visible now-playing line) and follow-up 2 (single music element, BGM = playlist track 0, autoplay policy) verified as above.

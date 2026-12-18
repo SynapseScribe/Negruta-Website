@@ -63,7 +63,10 @@ function tryMutedPlayback() {
   });
 }
 
-// First pointerdown/keydown anywhere unmutes and (re)starts playback if needed.
+// First pointerdown/keydown anywhere unmutes. It must NOT start playback:
+// starting stays under the explicit play controls, so a click on the play
+// button is not flipped twice (unlock starts audio, then the click's own
+// toggle pauses it again).
 function registerGestureUnlock() {
   if (gestureUnlockRegistered) return;
   gestureUnlockRegistered = true;
@@ -72,7 +75,6 @@ function registerGestureUnlock() {
     window.removeEventListener("keydown", unlock);
     gestureUnlockRegistered = false;
     miniPlayerAudio.muted = false;
-    if (miniPlayerAudio.paused) playMusic();
   };
   window.addEventListener("pointerdown", unlock, { once: true });
   window.addEventListener("keydown", unlock, { once: true });
