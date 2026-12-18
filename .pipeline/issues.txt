@@ -39,3 +39,4 @@
 80 - [Pipeline][FEATURE] Cat jokes placeholder section with Pawnny Cat Jokes photo - CLOSED
 81 - [Pipeline][FEATURE] Random joke speech bubble + meow sound when clicking each cat - CLOSED
 85 - [Pipeline][FEATURE] Night sky scrollbar with black cat Nyan Cat animation - CLOSED
+87 - [Pipeline][FEATURE] Mini audio player fixed at bottom right with seek bar, controls and playlist - OPEN

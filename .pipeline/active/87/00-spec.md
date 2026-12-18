@@ -1,0 +1,106 @@
+# Spec: Mini audio player (bottom-right, always visible)
+
+## Overview
+
+A compact mini audio player fixed at the bottom-right of the viewport that plays a
+local playlist of MP3 tracks. It sticks in place while the page scrolls
+(`position: fixed`), has an 80% opaque deep-dark translucent background, and must
+never touch the scrollbar.
+
+## Requirements (as requested by the user)
+
+1. Controls:
+   - Seek bar (progress display + scrub to any position)
+   - Prev button
+   - Play/pause button (toggles icon)
+   - Next button
+   - Volume bar: vertical orientation, shown on hover
+   - Playlist button: toggles the song list
+2. Playlist: list of songs in `artist - songName` format; appears above the seek
+   bar when the playlist button is clicked; same 80% opaque deep-dark background.
+3. Position: bottom-right of the viewport; `position: fixed` — must always stick
+   upon scrolling ("always stick position upon scrolling").
+4. Must not touch the scrollbar:
+   - Desktop: the night-sky scrollbar overlay (js/scrollbar-cat.js) occupies
+     `right: 0.5rem`, `width: 22px`, `z-index: 9999` (style.css ~line 1221).
+     The player must sit fully to the left of it — right offset >=
+     0.5rem + 22px + a small gap (e.g. `right: 2.5rem`).
+   - Mobile (<= 768px): the overlay is `display: none` (style.css ~line 1325)
+     and the native scrollbar is hidden via `scrollbar-width: none`, so there is
+     no visible scrollbar to avoid; keep a small edge margin anyway.
+5. Transparency: 80% opaque → background `rgba(26, 26, 46, 0.8)` (matches the
+   site's `#1a1a2e` dark tone) on both the player bar and the playlist panel.
+6. Compact on both mobile and desktop (confirmed with user): same small size on
+   every viewport; no hide/expand variants.
+
+## Audio source (confirmed with user)
+
+- New local playlist: MP3 files under `assets/audio/playlist/` (exact folder and
+  naming decided at build time).
+- Playlist metadata: a JS array in `js/mini-player.js` with entries
+  `{ src, artist, title }`, displayed as `artist - title`. (Alternative: parse
+  `Artist - Title.mp3` filenames — decide at build time.)
+- Browsers block autoplay with sound: the player starts paused; first playback
+  requires a user gesture (play click or playlist item click).
+
+## UI layout
+
+Vertical stack, bottom-anchored (grows upward):
+
+- Playlist panel (when open): scrollable list, entries `artist - songName`,
+  active track highlighted.
+- Seek bar row: horizontal range input spanning the player width.
+- Controls row: prev | play/pause | next | playlist button.
+- Volume bar: vertical range input at the player's right edge, shown on hover
+  (desktop). Touch devices have no hover → decide: always visible or toggle via
+  a speaker button (open question below).
+
+## Implementation notes
+
+- Use native `<input type="range">` for seek and volume (free accessibility,
+  keyboard support, touch scrubbing).
+- One `<audio>` element; swap `src` on track change; auto-advance on `ended`.
+- Prev/next wrap around at both ends of the playlist.
+- The scrollbar overlay is `pointer-events: none`, so it cannot block clicks;
+  the "must not touch" requirement is visual non-overlap on desktop.
+- `aria-label`s on all controls; playlist toggle uses `aria-expanded`.
+- Respect `prefers-reduced-motion` (site-wide convention, see
+  js/scrollbar-cat.js): no slide/fade animations when set.
+
+## Files to modify/create
+
+- Create: `js/mini-player.js` — player logic (playlist state, seek, prev/next,
+  play/pause, volume, playlist toggle).
+- Create: `assets/audio/playlist/` — MP3 tracks (user supplies; at least one
+  track needed to test).
+- Modify: `index.html` — player markup + `<script src="js/mini-player.js">`.
+- Modify: `style.css` — player + playlist panel styles; desktop right offset
+  clearing the night scrollbar; compact mobile sizing.
+- Modify: `.pipeline/issues.txt` — tracker line for #87 (added in this doc step).
+- Possibly modify: `js/bgm.js` — only if the playlist should include or replace
+  the existing BGM track (open question below).
+
+## Open questions (resolve at build time)
+
+1. BGM coordination: the page already auto-plays a BGM track (js/bgm.js, commit
+   32b8dd3). Should that track be the first entry of the mini-player playlist
+   (retiring bgm.js), or do they coexist as separate audio sources?
+2. Volume bar on touch devices (no hover): always visible vs toggled by a
+   speaker button.
+3. Playlist metadata source: hard-coded JS array vs filename parsing vs a JSON
+   manifest (cf. data/cat-news.json).
+4. Should the player follow the site theme (light/dark toggle) or stay deep-dark
+   always? Default per user wording: deep-dark always.
+
+## Acceptance criteria
+
+- [ ] Player visible bottom-right on mobile + desktop, compact on both, sticks
+      in place on scroll (`position: fixed`).
+- [ ] Seek bar scrubs; prev/next navigate with wrap-around; play/pause toggles;
+      volume slider controls audio.
+- [ ] Volume bar is vertical and appears on hover (desktop).
+- [ ] Playlist button toggles the `artist - songName` list above the seek bar,
+      on an 80% opaque deep-dark background.
+- [ ] No visual overlap with the night-sky scrollbar on desktop.
+- [ ] `npm run lint` passes; prettier-clean; responsive verified at the 768px
+      breakpoint.
