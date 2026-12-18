@@ -32,6 +32,12 @@ never touch the scrollbar.
    site's `#1a1a2e` dark tone) on both the player bar and the playlist panel.
 6. Compact on both mobile and desktop (confirmed with user): same small size on
    every viewport; no hide/expand variants.
+7. Follow-up (same issue): hovering the player reveals the playlist without
+   clicking the playlist button (hover-capable devices); the button remains the
+   pin/toggle control for touch devices.
+8. Follow-up: the currently playing song (`artist - title`) is always shown on
+   the player in its own row above the controls, with a dimmed placeholder
+   before the first track is loaded.
 
 ## Audio source (confirmed with user)
 

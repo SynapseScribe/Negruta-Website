@@ -25,6 +25,7 @@ const miniPlayerPlaylistToggle = document.getElementById(
   "mini-player-playlist-toggle"
 );
 const miniPlayerPlaylist = document.getElementById("mini-player-playlist");
+const miniPlayerNow = document.getElementById("mini-player-now");
 
 // Only call bgmVideoState on playing<->paused transitions (counter-safe).
 function syncMiniPlayerBgm() {
@@ -61,7 +62,9 @@ function loadMiniPlayerTrack(index, autoplay) {
   miniPlayerCurrentIndex =
     ((index % miniPlayerTracks.length) + miniPlayerTracks.length) %
     miniPlayerTracks.length;
-  miniPlayerAudio.src = miniPlayerTracks[miniPlayerCurrentIndex].src;
+  const track = miniPlayerTracks[miniPlayerCurrentIndex];
+  miniPlayerAudio.src = track.src;
+  miniPlayerNow.textContent = formatMiniPlayerTrack(track);
   highlightMiniPlayerTrack();
   if (autoplay) {
     miniPlayerAudio

@@ -26,6 +26,15 @@ Screenshots (temp dir, not committed): `mini-player-87-desktop.png`, `mini-playe
 
 One product bug found and fixed during verification: the volume `<input>` was missing its `class="mini-player-volume-input"` attribute, so the vertical-slider CSS never applied (Firefox rendered a default horizontal range). Class added; all volume checks then passed.
 
+## Follow-up verification (hover-revealed playlist + always-visible now-playing line)
+
+Temporary Playwright script (verify-87b.mjs, deleted after the run), desktop 1280x800 + mobile 375x667: **17/17 checks passed, 0 page errors.**
+
+- Hovering the player reveals the playlist without clicking the playlist button; moving the mouse away hides it again (unpinned).
+- Keyboard focus reveals it; blur hides it. Gated on `:has(:focus-visible)` rather than `:focus-within` so a mouse click on a control does not stick the list open (first verification pass caught this).
+- Now-playing line visible on load ("no track playing"), shows "HaiSam x NGHI - Meo Cung Tình Iu" once playback starts and persists after pause.
+- Playlist button still pins/unpins; player still sticks on scroll; mobile unchanged (button reveal, list hidden initially).
+
 ## Result
 
-PASS. The feature works as specified: seek bar + prev / play-pause / next buttons + hover-revealed vertical volume slider + playlist toggle, bottom-right, clear of the scrollbar, 80% deep-dark transparency, sticks on scroll, and the playlist appears above the seek bar in a matching transparent panel.
+PASS. The feature works as specified: seek bar + prev / play-pause / next buttons + hover-revealed vertical volume slider + playlist toggle, bottom-right, clear of the scrollbar, 80% deep-dark transparency, sticks on scroll, and the playlist appears above the seek bar in a matching transparent panel. Follow-up additions (hover-revealed playlist, always-visible now-playing line) verified as above.

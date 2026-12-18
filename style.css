@@ -1417,6 +1417,32 @@ body::-webkit-scrollbar {
   color: var(--accent);
 }
 
+/* Hovering (or keyboard-focusing) the player reveals the playlist on
+   hover-capable devices without needing the toggle button; the button still
+   pins it open and remains the only reveal on touch devices. :focus-visible
+   (not :focus-within) so a mouse click on a control doesn't stick it open. */
+@media (hover: hover) {
+  .mini-player:hover .mini-player-playlist[hidden] {
+    display: block;
+  }
+}
+
+.mini-player:has(:focus-visible) .mini-player-playlist[hidden] {
+  display: block;
+}
+
+/* Now-playing line: always visible above the controls; single line with an
+   ellipsis for long names. */
+.mini-player-now {
+  margin: 0 0 0.25rem;
+  overflow: hidden;
+  color: rgba(244, 244, 244, 0.75);
+  font-size: 0.8rem;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 /* Controls row */
 .mini-player-controls {
   display: flex;

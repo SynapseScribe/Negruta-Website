@@ -5,9 +5,7 @@
 - **Create** `assets/lists/playlist.json` - playlist manifest
   `[{artist, title, src}]`; seeded with the BGM track
   (HaiSam x NGHI - Meo Cung Tình Iu) so the player is immediately playable.
-  Future tracks: drop MP3s into `assets/audio/playlist/` + add entries here.
-- **Create** `assets/audio/playlist/.gitkeep` - folder convention for jukebox
-  tracks (empty for now).
+  Future tracks: drop MP3s into `assets/audio/` + add entries here.
 - **Create** `js/mini-player.js` - player logic (cat-jokes.js idiom: top-level
   const/function, `DOMContentLoaded` init, async fetch + try/catch).
 - **Modify** `index.html` - player markup after `.side-panel-container`;
@@ -80,3 +78,15 @@ var(--transition-speed)`; expands to 100px on `.mini-player:hover` /
   to `.pipeline/active/87/00-spec.md` and `data/cat-news.json` (harmless).
 - `node --check js/mini-player.js` - pass.
 - `assets/lists/playlist.json` parses (ConvertFrom-Json) - 1 track.
+
+## Follow-up (user request, same PR)
+
+- Hover reveals the playlist: `@media (hover: hover)` rule shows
+  `.mini-player-playlist[hidden]` while the player is hovered; keyboard parity
+  via `.mini-player:has(:focus-visible)` (not `:focus-within`, so a mouse click
+  on a control does not stick the list open). The playlist button remains the
+  pin/toggle for touch devices (no hover).
+- Always-visible now-playing line: new `<p class="mini-player-now">` row above
+  the controls (`aria-live="polite"`), placeholder "no track playing" until the
+  first track loads; `js/mini-player.js` updates it in `loadMiniPlayerTrack`.
+  Single line with ellipsis truncation.
