@@ -1,0 +1,82 @@
+# Build: Mini audio player (#87)
+
+## Files created / modified
+
+- **Create** `assets/lists/playlist.json` - playlist manifest
+  `[{artist, title, src}]`; seeded with the BGM track
+  (HaiSam x NGHI - Meo Cung Tình Iu) so the player is immediately playable.
+  Future tracks: drop MP3s into `assets/audio/playlist/` + add entries here.
+- **Create** `assets/audio/playlist/.gitkeep` - folder convention for jukebox
+  tracks (empty for now).
+- **Create** `js/mini-player.js` - player logic (cat-jokes.js idiom: top-level
+  const/function, `DOMContentLoaded` init, async fetch + try/catch).
+- **Modify** `index.html` - player markup after `.side-panel-container`;
+  `<script src="js/mini-player.js">` last (bgm.js loads first, so
+  `window.bgmVideoState` exists; still guarded with `if`).
+- **Modify** `style.css` - appended `.mini-player` section (comment header
+  references #87, same convention as the night-sky scrollbar section).
+
+## Open-question resolutions (from 00-spec.md)
+
+1. **BGM coordination**: coexist. Playing the mini player pauses the site BGM
+   via `window.bgmVideoState(true)`; pausing resumes it (`false`). Transition-
+   guarded (only notify on playing<->paused flips), counter-safe with bgm.js.
+   The BGM track is seeded as playlist entry #1.
+2. **Volume on touch**: sticky `:hover` after tap reveals the volume slot (no
+   extra speaker button - keeps the player compact). `:focus-within` also
+   expands it for keyboard users.
+3. **Playlist metadata**: JSON manifest (`assets/lists/playlist.json`),
+   following the existing `cat-jokes.json` / `meow-sounds.json` convention -
+   not a hard-coded JS array. Fetch failure degrades gracefully (controls
+   disabled + console.error).
+4. **Theming**: deep-dark always (hardcoded `rgba(26, 26, 46, 0.8)` panel +
+   `#f4f4f4` text); `var(--accent)` gold for sliders/active track/hover
+   (gold is theme-invariant).
+
+## Layout note (vs 00-spec sketch)
+
+The spec sketch listed seek as its own row; the build merges seek into the
+controls row (`[prev][play/pause][next][seek][playlist]`) to keep the player
+compact per the user requirement. The volume slot sits at the TOP of the
+stack; on hover/focus its height animates 0 -> 100px, so the player grows
+upward only - the controls row (bottom-anchored `position: fixed`) never
+moves. The vertical slider is a native range rotated -90deg inside a fixed
+24x100 wrapper (pure CSS transform = identical on Chrome/Edge/Firefox).
+
+## Behavior implemented (js/mini-player.js)
+
+- Fetches `assets/lists/playlist.json`; renders `artist - title` buttons;
+  empty/failed playlist disables transport controls + seek.
+- Play/pause toggles icon (▶/⏸) + aria-label; first play loads track 0.
+- Prev/next wrap around at both ends and preserve the current playing state.
+- Playlist entry click always plays that track; list stays open; active track
+  gets `aria-current="true"` + gold text.
+- `ended` auto-advances to the next track (wrap), playback continues.
+- Seek: `input` -> `currentTime` (guards non-finite/zero duration);
+  `timeupdate` -> seek value.
+- Volume: `input` -> `audio.volume` (persists across tracks).
+- `error` event -> console.warn + reset UI + resume BGM.
+- Playlist toggle button: `aria-expanded` kept in sync.
+
+## CSS implemented (style.css, appended section)
+
+- `.mini-player`: fixed, bottom 1rem, right 2.5rem (desktop clears the 22px
+  night-scrollbar overlay: 0.5rem + 22px + gap), z-index 1003, column flex,
+  320px wide (max-width calc(100vw - 2rem)), rgba(26,26,46,0.8) background,
+  gold-tint border, 12px radius.
+- Volume slot: height 0 + overflow hidden, `transition: height
+var(--transition-speed)`; expands to 100px on `.mini-player:hover` /
+  `.mini-player-volume:focus-within`; rotated input; accent-color.
+- Playlist: max-height 30vh scroll; buttons full-width left-aligned, gold hover
+  tint, gold active.
+- Controls: transparent buttons, gold hover tint, seek flexes to fill.
+- `@media (max-width: 768px)`: right 1rem (overlay hidden there).
+- `@media (prefers-reduced-motion: reduce)`: volume transition none.
+
+## Checks run
+
+- `npm run lint` - pass (no warnings/errors).
+- `npm run format` - pass; only side effect: prettier added trailing newlines
+  to `.pipeline/active/87/00-spec.md` and `data/cat-news.json` (harmless).
+- `node --check js/mini-player.js` - pass.
+- `assets/lists/playlist.json` parses (ConvertFrom-Json) - 1 track.

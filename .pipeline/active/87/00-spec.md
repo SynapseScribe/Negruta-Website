@@ -35,11 +35,11 @@ never touch the scrollbar.
 
 ## Audio source (confirmed with user)
 
-- New local playlist: MP3 files under `assets/audio/playlist/` (exact folder and
-  naming decided at build time).
-- Playlist metadata: a JS array in `js/mini-player.js` with entries
-  `{ src, artist, title }`, displayed as `artist - title`. (Alternative: parse
-  `Artist - Title.mp3` filenames — decide at build time.)
+- New local playlist: MP3 files under `assets/audio/` (build-time decision:
+  reuse the existing tracked audio folder; naming `artist - title.mp3`).
+- Playlist metadata: `assets/lists/playlist.json` with entries
+  `{ src, artist, title }`, displayed as `artist - title`. (Build-time decision:
+  JSON file instead of a JS array, keeps track metadata out of code.)
 - Browsers block autoplay with sound: the player starts paused; first playback
   requires a user gesture (play click or playlist item click).
 
@@ -71,8 +71,8 @@ Vertical stack, bottom-anchored (grows upward):
 
 - Create: `js/mini-player.js` — player logic (playlist state, seek, prev/next,
   play/pause, volume, playlist toggle).
-- Create: `assets/audio/playlist/` — MP3 tracks (user supplies; at least one
-  track needed to test).
+- Create: `assets/lists/playlist.json` — playlist metadata (`{ artist, title,
+src }`); the MP3 tracks live in the existing `assets/audio/` folder.
 - Modify: `index.html` — player markup + `<script src="js/mini-player.js">`.
 - Modify: `style.css` — player + playlist panel styles; desktop right offset
   clearing the night scrollbar; compact mobile sizing.

@@ -1327,3 +1327,138 @@ body::-webkit-scrollbar {
     display: none;
   }
 }
+
+/* Mini audio player (#87).
+   Fixed bottom-right jukebox: seek bar + prev/play-pause/next + playlist
+   toggle, with a vertical volume slider revealed on hover (a native range
+   rotated -90deg - pure CSS transform, identical across engines). The panel
+   is always deep dark at 80% opacity per spec. Desktop offset right: 2.5rem
+   clears the night-sky scrollbar overlay (0.5rem + 22px + breathing room);
+   the overlay is hidden on mobile, so the margin shrinks there. The stack is
+   bottom-anchored: the volume slot and playlist grow upward, controls never
+   move. */
+.mini-player {
+  position: fixed;
+  bottom: 1rem;
+  right: 2.5rem;
+  z-index: 1003;
+  display: flex;
+  flex-direction: column;
+  width: 320px;
+  max-width: calc(100vw - 2rem);
+  padding: 0.5rem 0.75rem;
+  background: rgba(26, 26, 46, 0.8);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  border-radius: 12px;
+  color: #f4f4f4;
+}
+
+/* Volume slot: collapses to 0 height, expands on hover or keyboard focus.
+   The rotated range inside is clipped while collapsed. */
+.mini-player-volume {
+  height: 0;
+  overflow: hidden;
+  transition: height var(--transition-speed) ease;
+}
+
+.mini-player:hover .mini-player-volume,
+.mini-player-volume:focus-within {
+  height: 100px;
+}
+
+/* Horizontal range rotated -90deg: bottom = quiet, top = loud. The wrapper
+   reserves the rotated footprint (24x100) so nothing shifts. */
+.mini-player-volume-wrap {
+  position: relative;
+  width: 24px;
+  height: 100px;
+  margin: 0 0 0.25rem auto;
+}
+
+.mini-player-volume-input {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100px;
+  height: 24px;
+  transform: translate(-50%, -50%) rotate(-90deg);
+  accent-color: var(--accent);
+}
+
+/* Playlist panel: appears above the controls when the playlist button is
+   clicked; shares the player's 80% deep dark background. */
+.mini-player-playlist {
+  list-style: none;
+  margin: 0 0 0.25rem;
+  padding: 0.25rem 0;
+  max-height: 30vh;
+  overflow-y: auto;
+}
+
+.mini-player-playlist button {
+  display: block;
+  width: 100%;
+  padding: 0.35rem 0.5rem;
+  background: none;
+  border: none;
+  border-radius: 6px;
+  color: inherit;
+  font: inherit;
+  font-size: 0.9rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.mini-player-playlist button:hover {
+  background: rgba(212, 175, 55, 0.15);
+}
+
+.mini-player-playlist button[aria-current="true"] {
+  color: var(--accent);
+}
+
+/* Controls row */
+.mini-player-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.mini-player-controls button {
+  padding: 0.25rem 0.4rem;
+  background: none;
+  border: none;
+  border-radius: 6px;
+  color: inherit;
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.mini-player-controls button:hover:not(:disabled) {
+  background: rgba(212, 175, 55, 0.15);
+  color: var(--accent);
+}
+
+.mini-player-controls button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.mini-player-controls input[type="range"] {
+  flex: 1;
+  min-width: 60px;
+  accent-color: var(--accent);
+}
+
+@media (max-width: 768px) {
+  .mini-player {
+    right: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mini-player-volume {
+    transition: none;
+  }
+}
