@@ -439,52 +439,76 @@ Error with Permissions-Policy header: Unrecognized feature: 'attribution-reporti
     </div>
 
     <div class="mini-player" role="group" aria-label="Mini audio player">
-      <div class="mini-player-volume">
-        <div class="mini-player-volume-wrap">
+      <div class="mini-player-playlist-wrap">
+        <ul class="mini-player-playlist" id="mini-player-playlist" hidden></ul>
+      </div>
+      <p class="mini-player-now" id="mini-player-now" aria-live="polite">
+        <span id="mini-player-now-text">no track playing</span>
+      </p>
+      <div class="mini-player-bottom">
+        <div class="mini-player-volume">
+          <div class="mini-player-volume-wrap">
+            <input
+              type="range"
+              id="mini-player-volume-input"
+              class="mini-player-volume-input"
+              min="0"
+              max="1"
+              step="0.01"
+              value="1"
+              aria-label="Volume"
+            >
+          </div>
+        </div>
+        <div class="mini-player-controls">
+          <button
+            type="button"
+            id="mini-player-volume-button"
+            aria-label="Mute"
+            aria-pressed="false"
+          >
+            🔊
+          </button>
+          <button
+            type="button"
+            id="mini-player-prev"
+            aria-label="Previous track"
+          >
+            ⏮
+          </button>
+          <button type="button" id="mini-player-play-pause" aria-label="Play">
+            ▶
+          </button>
+          <button type="button" id="mini-player-next" aria-label="Next track">
+            ⏭
+          </button>
+          <button
+            type="button"
+            id="mini-player-shuffle"
+            aria-label="Shuffle"
+            aria-pressed="true"
+          >
+            ⇄
+          </button>
           <input
             type="range"
-            id="mini-player-volume-input"
-            class="mini-player-volume-input"
+            id="mini-player-seek"
             min="0"
-            max="1"
-            step="0.01"
-            value="1"
-            aria-label="Volume"
+            max="100"
+            step="0.1"
+            value="0"
+            aria-label="Seek"
           >
+          <button
+            type="button"
+            id="mini-player-playlist-toggle"
+            aria-label="Show playlist"
+            aria-expanded="false"
+            aria-controls="mini-player-playlist"
+          >
+            🎶
+          </button>
         </div>
-      </div>
-      <ul class="mini-player-playlist" id="mini-player-playlist" hidden></ul>
-      <p class="mini-player-now" id="mini-player-now" aria-live="polite">
-        no track playing
-      </p>
-      <div class="mini-player-controls">
-        <button type="button" id="mini-player-prev" aria-label="Previous track">
-          ⏮
-        </button>
-        <button type="button" id="mini-player-play-pause" aria-label="Play">
-          ▶
-        </button>
-        <button type="button" id="mini-player-next" aria-label="Next track">
-          ⏭
-        </button>
-        <input
-          type="range"
-          id="mini-player-seek"
-          min="0"
-          max="100"
-          step="0.1"
-          value="0"
-          aria-label="Seek"
-        >
-        <button
-          type="button"
-          id="mini-player-playlist-toggle"
-          aria-label="Show playlist"
-          aria-expanded="false"
-          aria-controls="mini-player-playlist"
-        >
-          🎶
-        </button>
       </div>
       <audio id="mini-player-audio" autoplay preload="metadata"></audio>
     </div>

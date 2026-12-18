@@ -1335,8 +1335,8 @@ body::-webkit-scrollbar {
    is always deep dark at 80% opacity per spec. Desktop offset right: 2.5rem
    clears the night-sky scrollbar overlay (0.5rem + 22px + breathing room);
    the overlay is hidden on mobile, so the margin shrinks there. The stack is
-   bottom-anchored: the volume slot and playlist grow upward, controls never
-   move. */
+   bottom-anchored: the playlist grows upward; the volume slider floats as an
+   overlay layer above the controls row. */
 .mini-player {
   position: fixed;
   bottom: 1rem;
@@ -1353,46 +1353,128 @@ body::-webkit-scrollbar {
   color: #f4f4f4;
 }
 
-/* Volume slot: collapses to 0 height, expands on hover or keyboard focus.
-   The rotated range inside is clipped while collapsed. */
+/* Volume slot: an overlay layer floating above the controls row - it is
+   positioned absolutely (out of the flex flow), so expanding it never shifts
+   the playlist or controls; it paints on top of the panel content instead.
+   Collapses to 0 height, expands while the volume (mute) button is hovered or
+   keyboard-focused; the rotated range inside is clipped while collapsed. */
+.mini-player-bottom {
+  position: relative;
+}
+
 .mini-player-volume {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 0.25rem);
+  width: calc(24px + 0.8rem);
   height: 0;
   overflow: hidden;
   transition: height var(--transition-speed) ease;
+  z-index: 2;
 }
 
-.mini-player:hover .mini-player-volume,
+/* Revealed while the pointer is over the mute button, the bar, or its dark
+   backdrop box (that's .mini-player-volume itself); hides when the pointer
+   leaves all of them. Keyboard focus also reveals it. */
+.mini-player:has(#mini-player-volume-button:hover) .mini-player-volume,
+.mini-player:has(#mini-player-volume-button:focus-visible) .mini-player-volume,
+.mini-player-volume:hover,
 .mini-player-volume:focus-within {
-  height: 100px;
+  height: calc(100px + 0.8rem);
 }
 
 /* Horizontal range rotated -90deg: bottom = quiet, top = loud. The wrapper
-   reserves the rotated footprint (24x100) so nothing shifts. */
+   reserves the rotated footprint (24x100) so nothing shifts; it carries the
+   translucent dark pill backdrop (content-box, so the padding surrounds the
+   fixed 24x100 footprint instead of shifting it - the slot's height animation
+   alone reveals/hides it, keeping the bar in a constant position). Flex
+   centering (not absolute top/left 50%) guarantees the input's box sits
+   dead-center in the pill regardless of UA-internal range rendering. */
 .mini-player-volume-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: content-box;
   position: relative;
   width: 24px;
   height: 100px;
-  margin: 0 0 0.25rem auto;
+  padding: 0.4rem;
+  background: rgba(13, 13, 26, 0.92);
+  border-radius: 12px;
 }
 
 .mini-player-volume-input {
-  position: absolute;
-  top: 50%;
-  left: 50%;
+  /* flex: none stops the 100px-wide input shrinking to the 24px container;
+     margin: 0 neutralizes any UA margin that could offset centering. */
+  flex: none;
+  margin: 0;
   width: 100px;
   height: 24px;
-  transform: translate(-50%, -50%) rotate(-90deg);
+  transform: rotate(-90deg);
   accent-color: var(--accent);
 }
 
 /* Playlist panel: appears above the controls when the playlist button is
-   clicked; shares the player's 80% deep dark background. */
+   clicked; shares the player's 80% deep dark background. The native scrollbar
+   is hidden (same as the page) - the night-sky overlay built by
+   js/mini-player.js provides the look, identical across engines. */
 .mini-player-playlist {
   list-style: none;
   margin: 0 0 0.25rem;
   padding: 0.25rem 0;
   max-height: 30vh;
   overflow-y: auto;
+  scrollbar-width: none;
+  transition:
+    max-height var(--transition-speed) ease,
+    visibility var(--transition-speed);
+}
+
+.mini-player-playlist::-webkit-scrollbar {
+  display: none;
+}
+
+/* Positioning anchor for the playlist's night-sky scrollbar overlay, which
+   reuses the .night-scrollbar* classes from js/scrollbar-cat.js. */
+.mini-player-playlist-wrap {
+  position: relative;
+}
+
+/* Swap the page overlay's fixed edge placement for absolute inside the
+   playlist wrap (later in the file than .night-scrollbar, so it wins).
+   pointer-events: none comes from .night-scrollbar, so playlist buttons
+   underneath stay clickable. */
+.mini-player-playlist-scrollbar {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  opacity: 1;
+  /* Faster than the playlist's height animation, so the overlay is gone by
+     the time the player finishes collapsing (no lingering fraction). */
+  transition: opacity 0.15s ease;
+}
+
+/* Hidden whenever the playlist is collapsed ([hidden] and not hover-focused
+   open); shown again while hovered (hover-capable devices) or keyboard
+   focus-visible. Touch devices only ever collapse via the toggle button,
+   which removes/adds [hidden], so the same rule covers it. */
+.mini-player-playlist[hidden] + .mini-player-playlist-scrollbar {
+  opacity: 0;
+}
+
+@media (hover: hover) {
+  .mini-player:hover
+    .mini-player-playlist[hidden]
+    + .mini-player-playlist-scrollbar {
+    opacity: 1;
+  }
+}
+
+.mini-player:has(:focus-visible)
+  .mini-player-playlist[hidden]
+  + .mini-player-playlist-scrollbar {
+  opacity: 1;
 }
 
 .mini-player-playlist button {
@@ -1420,19 +1502,36 @@ body::-webkit-scrollbar {
 /* Hovering (or keyboard-focusing) the player reveals the playlist on
    hover-capable devices without needing the toggle button; the button still
    pins it open and remains the only reveal on touch devices. :focus-visible
-   (not :focus-within) so a mouse click on a control doesn't stick it open. */
+   (not :focus-within) so a mouse click on a control doesn't stick it open.
+   The UA display:none on [hidden] is overridden so the expand/collapse can
+   animate via max-height (graceful, --transition-speed); visibility keeps
+   collapsed items out of the tab order / a11y tree (it interpolates
+   discretely, so content stays visible while the height animates); zeroed
+   padding/margin avoid a leftover sliver. */
+.mini-player-playlist[hidden] {
+  display: block;
+  max-height: 0;
+  padding: 0;
+  margin-bottom: 0;
+  visibility: hidden;
+}
+
 @media (hover: hover) {
   .mini-player:hover .mini-player-playlist[hidden] {
-    display: block;
+    max-height: 30vh;
+    visibility: visible;
   }
 }
 
 .mini-player:has(:focus-visible) .mini-player-playlist[hidden] {
-  display: block;
+  max-height: 30vh;
+  visibility: visible;
 }
 
 /* Now-playing line: always visible above the controls; single line with an
-   ellipsis for long names. */
+   ellipsis for long names. When the name overflows, JS adds .scrolling to the
+   inner span and hands the overflow distance/duration to the marquee keyframes
+   (paused while hovering the line). */
 .mini-player-now {
   margin: 0 0 0.25rem;
   overflow: hidden;
@@ -1441,6 +1540,30 @@ body::-webkit-scrollbar {
   line-height: 1.2;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.mini-player-now span {
+  display: inline-block;
+}
+
+.mini-player-now span.scrolling {
+  animation: mini-player-now-scroll var(--mini-player-now-scroll-duration, 8s)
+    linear infinite;
+}
+
+.mini-player-now:hover span.scrolling {
+  animation-play-state: paused;
+}
+
+@keyframes mini-player-now-scroll {
+  0%,
+  12% {
+    transform: translateX(0);
+  }
+  88%,
+  100% {
+    transform: translateX(var(--mini-player-now-scroll-distance, 0));
+  }
 }
 
 /* Controls row */
@@ -1466,6 +1589,15 @@ body::-webkit-scrollbar {
   color: var(--accent);
 }
 
+/* Toggled state for the toggleable controls (mute, shuffle, playlist): a
+   subtle gold background marks the active state; the text stays white like
+   the transport buttons. Mute and shuffle use aria-pressed, the playlist
+   toggle uses aria-expanded. */
+.mini-player-controls button[aria-pressed="true"],
+.mini-player-controls button[aria-expanded="true"] {
+  background: rgba(212, 175, 55, 0.18);
+}
+
 .mini-player-controls button:disabled {
   opacity: 0.4;
   cursor: default;
@@ -1486,5 +1618,13 @@ body::-webkit-scrollbar {
 @media (prefers-reduced-motion: reduce) {
   .mini-player-volume {
     transition: none;
+  }
+
+  .mini-player-playlist {
+    transition: none;
+  }
+
+  .mini-player-now span.scrolling {
+    animation: none;
   }
 }
