@@ -171,15 +171,27 @@ async function initMiniPlayer() {
   // events do NOT bubble, so delegate them in capture phase on document (the
   // old bgm.js bubble-delegation never fired); the YouTube iframe reports
   // via window.bgmVideoState.
-  document.addEventListener("play", (event) => {
-    if (event.target instanceof HTMLVideoElement) onVideoStart();
-  }, true);
-  document.addEventListener("pause", (event) => {
-    if (event.target instanceof HTMLVideoElement) onVideoStop();
-  }, true);
-  document.addEventListener("ended", (event) => {
-    if (event.target instanceof HTMLVideoElement) onVideoStop();
-  }, true);
+  document.addEventListener(
+    "play",
+    (event) => {
+      if (event.target instanceof HTMLVideoElement) onVideoStart();
+    },
+    true
+  );
+  document.addEventListener(
+    "pause",
+    (event) => {
+      if (event.target instanceof HTMLVideoElement) onVideoStop();
+    },
+    true
+  );
+  document.addEventListener(
+    "ended",
+    (event) => {
+      if (event.target instanceof HTMLVideoElement) onVideoStop();
+    },
+    true
+  );
   window.bgmVideoState = function (isPlaying) {
     if (isPlaying) onVideoStart();
     else onVideoStop();
@@ -233,6 +245,26 @@ async function initMiniPlayer() {
   miniPlayerVolumeInput.addEventListener("input", () => {
     miniPlayerAudio.volume = Number(miniPlayerVolumeInput.value);
   });
+
+  // Wheel over the volume bar adjusts volume instead of scrolling the page.
+  // Line-mode deltas (Firefox) are normalized to a pixel scale so one notch
+  // feels the same on every browser; magnitude scales with scroll effort.
+  miniPlayerVolumeInput.addEventListener(
+    "wheel",
+    (event) => {
+      if (event.deltaY === 0) return;
+      event.preventDefault();
+      const lineScale = event.deltaMode === 1 ? 40 : 1;
+      const step = Math.min((Math.abs(event.deltaY) * lineScale) / 2000, 0.5);
+      const next = Math.min(
+        1,
+        Math.max(0, miniPlayerAudio.volume - Math.sign(event.deltaY) * step)
+      );
+      miniPlayerAudio.volume = next;
+      miniPlayerVolumeInput.value = String(next);
+    },
+    { passive: false }
+  );
 
   miniPlayerPlaylistToggle.addEventListener("click", () => {
     const isHidden = miniPlayerPlaylist.hasAttribute("hidden");

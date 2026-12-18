@@ -106,8 +106,17 @@ var(--transition-speed)`; expands to 100px on `.mini-player:hover` /
 - **Video coordination fixed while moving.** The old bgm.js delegated `play`/`pause`/
   `ended` via bubble-phase document listeners, but media events do not bubble, so it
   never fired; the consolidated module delegates in capture phase (`addEventListener(...,
-  true)`), which fires for non-bubbling events. `window.bgmVideoState` is still
+true)`), which fires for non-bubbling events. `window.bgmVideoState` is still
   exported for `js/christmas-player.js`; comments in `js/carousel.js` and
   `js/christmas-player.js` updated to point at `js/mini-player.js`.
 - Removed: `syncMiniPlayerBgm`/`miniPlayerBgmPaused` (no second element to sync);
   the play/pause handler's dead `-1` branch (init always loads track 0).
+
+## Follow-up 3 (2026-12-18): wheel volume
+
+- `wheel` listener on `#mini-player-volume-input` (`{ passive: false }` so
+  `preventDefault` works): wheel-up raises, wheel-down lowers the volume.
+- Step = |deltaY| (line-mode deltas x40) / 2000, capped at 0.5 per event: one
+  mouse notch = 0.05, trackpad change scales with scroll distance. Clamped 0..1;
+  the range input value mirrors `audio.volume` so the thumb tracks the wheel.
+- `preventDefault` scoped to the bar: page scroll elsewhere is unaffected.

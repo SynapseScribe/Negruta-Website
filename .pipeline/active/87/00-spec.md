@@ -123,3 +123,10 @@ src }`); the MP3 tracks live in the existing `assets/audio/` folder.
     element on the page; video coordination + `window.bgmVideoState` (used by
     `js/christmas-player.js`) live in `js/mini-player.js`; track 0 loops (BGM
     semantics), other tracks advance on `ended`.
+
+## Follow-up 3 (2026-12-18): wheel volume
+
+12. Scrolling the mouse wheel while hovering the volume bar increases/decreases the
+    volume (~0.05 per mouse notch, magnitude-normalized for trackpads/line mode),
+    clamped 0..1; the page must not scroll while the cursor is on the bar
+    (`preventDefault`), but must scroll normally everywhere else.

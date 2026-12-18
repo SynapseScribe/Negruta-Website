@@ -46,6 +46,14 @@ Temporary Playwright script (verify-87c.mjs, deleted after the run), Firefox 128
 - `window.bgmVideoState(true/false)` still pauses/resumes the single element (christmas-player hook intact).
 - Autoplay policy: headless Firefox blocks audible autoplay, so the muted fallback engaged (audio playing muted on load = "started"), and a synthetic pointerdown unmuted it (before=true, after=false).
 
+## Follow-up 3 verification (wheel volume)
+
+Temporary Playwright script (verify-87d.mjs, deleted after the run), Firefox 1280x800: **8/8 checks passed, 0 page errors.**
+
+- Wheel up on the hovered volume bar: 0.5 -> 0.55 (one notch = 0.05); the range thumb mirrors audio volume.
+- Wheel down returns to 0.5; clamps at 0 and 1.
+- `window.scrollY` unchanged while wheeling on the bar; wheel over the page body still scrolls (preventDefault scoped to the bar).
+
 ## Result
 
 PASS. The feature works as specified: seek bar + prev / play-pause / next buttons + hover-revealed vertical volume slider + playlist toggle, bottom-right, clear of the scrollbar, 80% deep-dark transparency, sticks on scroll, and the playlist appears above the seek bar in a matching transparent panel. Follow-up additions (hover-revealed playlist, always-visible now-playing line) and follow-up 2 (single music element, BGM = playlist track 0, autoplay policy) verified as above.
