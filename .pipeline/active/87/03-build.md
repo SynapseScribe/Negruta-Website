@@ -90,3 +90,24 @@ var(--transition-speed)`; expands to 100px on `.mini-player:hover` /
   the controls (`aria-live="polite"`), placeholder "no track playing" until the
   first track loads; `js/mini-player.js` updates it in `loadMiniPlayerTrack`.
   Single line with ellipsis truncation.
+
+## Follow-up 2 (2026-12-18): BGM consolidation
+
+- **Single music element.** `js/bgm.js` deleted and `#bgmAudio` removed from
+  `index.html`; the playlist player's `#mini-player-audio` is now the only `<audio>`
+  on the page. Playlist track 0 is the BGM file (identical src), so "BGM started" and
+  "player started" are one and the same state: pause icon, now line and seek bar all
+  follow natively. `loadMiniPlayerTrack` sets `loop = index === 0` (BGM loop
+  semantics; other tracks still advance on `ended`).
+- **Autoplay policy consolidated into mini-player.js.** On load: audible `play()`
+  attempt → on rejection, muted fallback (muted autoplay is generally allowed) →
+  first pointerdown/keydown anywhere unmutes and resumes if paused. Hover is not a
+  user-activation gesture, so it cannot unlock audible playback.
+- **Video coordination fixed while moving.** The old bgm.js delegated `play`/`pause`/
+  `ended` via bubble-phase document listeners, but media events do not bubble, so it
+  never fired; the consolidated module delegates in capture phase (`addEventListener(...,
+  true)`), which fires for non-bubbling events. `window.bgmVideoState` is still
+  exported for `js/christmas-player.js`; comments in `js/carousel.js` and
+  `js/christmas-player.js` updated to point at `js/mini-player.js`.
+- Removed: `syncMiniPlayerBgm`/`miniPlayerBgmPaused` (no second element to sync);
+  the play/pause handler's dead `-1` branch (init always loads track 0).

@@ -35,6 +35,17 @@ Temporary Playwright script (verify-87b.mjs, deleted after the run), desktop 128
 - Now-playing line visible on load ("no track playing"), shows "HaiSam x NGHI - Meo Cung Tình Iu" once playback starts and persists after pause.
 - Playlist button still pins/unpins; player still sticks on scroll; mobile unchanged (button reveal, list hidden initially).
 
+## Follow-up 2 verification (BGM consolidation)
+
+Temporary Playwright script (verify-87c.mjs, deleted after the run), Firefox 1280x800: **13/13 checks passed, 0 page errors.**
+
+- Exactly one `<audio>` element on the page (consolidation confirmed); `#bgmAudio` gone.
+- Now-playing line shows the BGM track ("HaiSam x NGHI - Meo Cung Tình Iu") from load; play button mirrors the audio state; track 0 loops.
+- Seek bar scrubs the BGM track (midpoint within 1.5s).
+- Video coordination: a probe `<video>` playing pauses the music and stopping it resumes (capture-phase delegation works).
+- `window.bgmVideoState(true/false)` still pauses/resumes the single element (christmas-player hook intact).
+- Autoplay policy: headless Firefox blocks audible autoplay, so the muted fallback engaged (audio playing muted on load = "started"), and a synthetic pointerdown unmuted it (before=true, after=false).
+
 ## Result
 
-PASS. The feature works as specified: seek bar + prev / play-pause / next buttons + hover-revealed vertical volume slider + playlist toggle, bottom-right, clear of the scrollbar, 80% deep-dark transparency, sticks on scroll, and the playlist appears above the seek bar in a matching transparent panel. Follow-up additions (hover-revealed playlist, always-visible now-playing line) verified as above.
+PASS. The feature works as specified: seek bar + prev / play-pause / next buttons + hover-revealed vertical volume slider + playlist toggle, bottom-right, clear of the scrollbar, 80% deep-dark transparency, sticks on scroll, and the playlist appears above the seek bar in a matching transparent panel. Follow-up additions (hover-revealed playlist, always-visible now-playing line) and follow-up 2 (single music element, BGM = playlist track 0, autoplay policy) verified as above.

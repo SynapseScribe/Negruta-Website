@@ -88,9 +88,8 @@ src }`); the MP3 tracks live in the existing `assets/audio/` folder.
 
 ## Open questions (resolve at build time)
 
-1. BGM coordination: the page already auto-plays a BGM track (js/bgm.js, commit
-   32b8dd3). Should that track be the first entry of the mini-player playlist
-   (retiring bgm.js), or do they coexist as separate audio sources?
+1. ~~BGM coordination~~ — RESOLVED in follow-up 2: consolidated into one audio
+   element; playlist track 0 doubles as the BGM (looped); js/bgm.js retired.
 2. Volume bar on touch devices (no hover): always visible vs toggled by a
    speaker button.
 3. Playlist metadata source: hard-coded JS array vs filename parsing vs a JSON
@@ -110,3 +109,17 @@ src }`); the MP3 tracks live in the existing `assets/audio/` folder.
 - [ ] No visual overlap with the night-sky scrollbar on desktop.
 - [ ] `npm run lint` passes; prettier-clean; responsive verified at the 768px
       breakpoint.
+
+## Follow-up 2 (2026-12-18): BGM consolidation
+
+9. BGM mirrors the player: when the site BGM starts, the player shows the started
+   state (play button becomes pause, artist - title in the now line, seek bar works).
+10. BGM starts on page load where the browser allows: audible attempt first, then a
+    muted fallback (muted autoplay is generally allowed) unmuted on the first
+    pointerdown/keydown. Hover/pointermove is NOT a user-activation gesture per spec,
+    so it cannot unlock audible playback anywhere.
+11. Consolidation: `js/bgm.js` and `#bgmAudio` are retired; playlist track 0 doubles
+    as the BGM (same file), the single `#mini-player-audio` element is the only music
+    element on the page; video coordination + `window.bgmVideoState` (used by
+    `js/christmas-player.js`) live in `js/mini-player.js`; track 0 loops (BGM
+    semantics), other tracks advance on `ended`.

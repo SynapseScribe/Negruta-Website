@@ -1,15 +1,19 @@
 // Mini audio player (#87): fixed bottom-right jukebox for the local playlist.
 // Playlist data: assets/lists/playlist.json ([{artist, title, src}]).
-// BGM coordination: playing pauses the site BGM via window.bgmVideoState (the
-// same hook js/christmas-player.js uses); pausing resumes it. bgm.js's
-// document-level listeners filter on HTMLVideoElement, so this <audio> element
-// cannot double-count.
+// Consolidated music module (absorbs the retired js/bgm.js): playlist track 0
+// doubles as the site BGM (same file as the old #bgmAudio element), so the
+// single <audio id="mini-player-audio"> is the only music element on the page.
+// Video coordination + window.bgmVideoState (used by js/christmas-player.js)
+// live here too: videos playing pause the music, all stopped resumes it.
+// Autoplay policy: browsers block audible autoplay until a user gesture, so on
+// load we try audible first, fall back to muted playback (muted autoplay is
+// generally allowed) and unmute on the first pointerdown/keydown. Hover is NOT
+// a user-activation gesture, so it cannot unlock audible playback.
 
 const MINI_PLAYER_PLAYLIST_URL = "assets/lists/playlist.json";
 
 let miniPlayerTracks = [];
 let miniPlayerCurrentIndex = -1;
-let miniPlayerBgmPaused = false; // transition guard for bgmVideoState calls
 
 const miniPlayerAudio = document.getElementById("mini-player-audio");
 const miniPlayerPrevBtn = document.getElementById("mini-player-prev");
@@ -27,12 +31,51 @@ const miniPlayerPlaylistToggle = document.getElementById(
 const miniPlayerPlaylist = document.getElementById("mini-player-playlist");
 const miniPlayerNow = document.getElementById("mini-player-now");
 
-// Only call bgmVideoState on playing<->paused transitions (counter-safe).
-function syncMiniPlayerBgm() {
-  const shouldPauseBgm = !miniPlayerAudio.paused;
-  if (shouldPauseBgm === miniPlayerBgmPaused) return;
-  miniPlayerBgmPaused = shouldPauseBgm;
-  if (window.bgmVideoState) window.bgmVideoState(shouldPauseBgm);
+// --- video coordination + autoplay policy (consolidated from js/bgm.js) ---
+let activeVideos = 0;
+let gestureUnlockRegistered = false;
+
+function onVideoStart() {
+  activeVideos++;
+  if (activeVideos === 1) miniPlayerAudio.pause();
+}
+
+function onVideoStop() {
+  if (activeVideos === 0) return;
+  activeVideos--;
+  if (activeVideos === 0) playMusic();
+}
+
+// Audible autoplay can be blocked until a user gesture; fall back to muted
+// playback (generally allowed) until a gesture unmutes it.
+function playMusic() {
+  const attempt = miniPlayerAudio.play();
+  if (attempt && typeof attempt.catch === "function") {
+    attempt.catch(tryMutedPlayback);
+  }
+}
+
+function tryMutedPlayback() {
+  miniPlayerAudio.muted = true;
+  miniPlayerAudio.play().catch(() => {
+    // Even muted playback is blocked: the gesture unlock listener registered
+    // on init retries on the first pointerdown/keydown.
+  });
+}
+
+// First pointerdown/keydown anywhere unmutes and (re)starts playback if needed.
+function registerGestureUnlock() {
+  if (gestureUnlockRegistered) return;
+  gestureUnlockRegistered = true;
+  const unlock = () => {
+    window.removeEventListener("pointerdown", unlock);
+    window.removeEventListener("keydown", unlock);
+    gestureUnlockRegistered = false;
+    miniPlayerAudio.muted = false;
+    if (miniPlayerAudio.paused) playMusic();
+  };
+  window.addEventListener("pointerdown", unlock, { once: true });
+  window.addEventListener("keydown", unlock, { once: true });
 }
 
 function formatMiniPlayerTrack(track) {
@@ -64,6 +107,8 @@ function loadMiniPlayerTrack(index, autoplay) {
     miniPlayerTracks.length;
   const track = miniPlayerTracks[miniPlayerCurrentIndex];
   miniPlayerAudio.src = track.src;
+  // Track 0 is the site BGM: loop it, like the retired #bgmAudio element did.
+  miniPlayerAudio.loop = miniPlayerCurrentIndex === 0;
   miniPlayerNow.textContent = formatMiniPlayerTrack(track);
   highlightMiniPlayerTrack();
   if (autoplay) {
@@ -117,15 +162,34 @@ async function initMiniPlayer() {
 
   renderMiniPlayerPlaylist();
 
+  // Track 0 doubles as the site BGM: load it (no autoplay yet) so the player
+  // shows it as the current track, then hand over to the autoplay policy.
+  loadMiniPlayerTrack(0, false);
+  registerGestureUnlock();
+
+  // Video coordination (consolidated from js/bgm.js): media play/pause/ended
+  // events do NOT bubble, so delegate them in capture phase on document (the
+  // old bgm.js bubble-delegation never fired); the YouTube iframe reports
+  // via window.bgmVideoState.
+  document.addEventListener("play", (event) => {
+    if (event.target instanceof HTMLVideoElement) onVideoStart();
+  }, true);
+  document.addEventListener("pause", (event) => {
+    if (event.target instanceof HTMLVideoElement) onVideoStop();
+  }, true);
+  document.addEventListener("ended", (event) => {
+    if (event.target instanceof HTMLVideoElement) onVideoStop();
+  }, true);
+  window.bgmVideoState = function (isPlaying) {
+    if (isPlaying) onVideoStart();
+    else onVideoStop();
+  };
+
+  playMusic();
+
   miniPlayerPlayPauseBtn.addEventListener("click", () => {
     if (miniPlayerAudio.paused) {
-      if (miniPlayerCurrentIndex === -1) {
-        loadMiniPlayerTrack(0, true);
-      } else {
-        miniPlayerAudio
-          .play()
-          .catch((error) => console.log("Mini player play failed:", error));
-      }
+      playMusic();
     } else {
       miniPlayerAudio.pause();
     }
@@ -139,21 +203,14 @@ async function initMiniPlayer() {
     loadMiniPlayerTrack(miniPlayerCurrentIndex + 1, !miniPlayerAudio.paused)
   );
 
-  miniPlayerAudio.addEventListener("play", () => {
-    updateMiniPlayerPlayPause();
-    syncMiniPlayerBgm();
-  });
-  miniPlayerAudio.addEventListener("pause", () => {
-    updateMiniPlayerPlayPause();
-    syncMiniPlayerBgm();
-  });
+  miniPlayerAudio.addEventListener("play", updateMiniPlayerPlayPause);
+  miniPlayerAudio.addEventListener("pause", updateMiniPlayerPlayPause);
   miniPlayerAudio.addEventListener("ended", () => {
     loadMiniPlayerTrack(miniPlayerCurrentIndex + 1, true);
   });
   miniPlayerAudio.addEventListener("error", () => {
     console.warn(`Mini player failed to load: ${miniPlayerAudio.src}`);
     updateMiniPlayerPlayPause();
-    syncMiniPlayerBgm();
   });
 
   miniPlayerSeek.addEventListener("input", () => {

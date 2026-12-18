@@ -21,7 +21,7 @@
   let ytWasPlaying = false;
 
   // Pause the page's background music while the playlist plays and resume
-  // it when playback stops (js/bgm.js). YouTube re-fires state events
+  // it when playback stops (js/mini-player.js). YouTube re-fires state events
   // during playback (e.g. buffering), so only act on transitions between
   // playing and not playing.
   function onPlayerStateChange(event) {

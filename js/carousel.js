@@ -22,7 +22,7 @@ window.moveSlide = moveSlide;
 
 // Carousel videos never autoplay. When the slide changes, pause any video
 // that is no longer on screen so its audio doesn't keep playing in the
-// background. (js/bgm.js pauses the background music while videos play.)
+// background. (js/mini-player.js pauses the background music while videos play.)
 function pauseInactiveVideos(carousel) {
   const slides = carousel.querySelector(".carousel-slides");
   if (!slides) return;
