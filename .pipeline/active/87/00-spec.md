@@ -148,3 +148,11 @@ src }`); the MP3 tracks live in the existing `assets/audio/` folder.
     paused state, so resuming on its pointerdown would flip state twice.
     Note: the HTML `autoplay` attribute is not a bypass - browsers apply the
     same autoplay policy to it as to JS `play()`, so it adds nothing here.
+
+## Follow-up 6 (2026-12-18): autoplay attribute (user decision)
+
+15. The `autoplay` attribute is set on `#mini-player-audio` per the user's
+    explicit request. It is subject to the same browser autoplay policy as JS
+    `play()` (not a bypass); kept for permissive browsers (verified working in
+    Brave) and for declarative semantics. The JS fallback chain (audible ->
+    muted -> gesture) still covers stricter browsers.

@@ -139,3 +139,10 @@ true)`), which fires for non-bubbling events. `window.bgmVideoState` is still
   belongs to the user (a later gesture must not yank music back after a pause).
 - The `autoplay` attribute on `<audio>` was deliberately not added: it is subject to
   the identical autoplay policy as JS `play()` and would change nothing.
+
+## Follow-up 6 (2026-12-18): autoplay attribute (user decision)
+
+- `autoplay` added to `#mini-player-audio` per the user's explicit request. It is
+  subject to the same autoplay policy as JS `play()` (harmless no-op in strict
+  browsers); permissive browsers (Brave, per the user) get a declarative autoplay
+  attempt. The JS fallback chain remains the cross-browser guarantee.

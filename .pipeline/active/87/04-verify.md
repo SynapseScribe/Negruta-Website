@@ -70,6 +70,10 @@ Temporary Playwright script (verify-87f.mjs, deleted after the run), Firefox 128
 - S2 (first gesture = body click): interacting with the page starts playback and unmutes.
 - S3 (first gesture = key press): interacting with the page starts playback.
 
+## Follow-up 6 verification (autoplay attribute)
+
+Temporary Playwright script (verify-87g.mjs, deleted after the run), Firefox 1280x800: **4/4 checks passed, 0 page errors.** The `autoplay` attribute is present on the element; load playback state and play-button behavior unchanged.
+
 ## Result
 
 PASS. The feature works as specified: seek bar + prev / play-pause / next buttons + hover-revealed vertical volume slider + playlist toggle, bottom-right, clear of the scrollbar, 80% deep-dark transparency, sticks on scroll, and the playlist appears above the seek bar in a matching transparent panel. Follow-up additions (hover-revealed playlist, always-visible now-playing line) and follow-up 2 (single music element, BGM = playlist track 0, autoplay policy) verified as above.
