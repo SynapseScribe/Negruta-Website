@@ -63,18 +63,23 @@ function tryMutedPlayback() {
   });
 }
 
-// First pointerdown/keydown anywhere unmutes. It must NOT start playback:
-// starting stays under the explicit play controls, so a click on the play
-// button is not flipped twice (unlock starts audio, then the click's own
-// toggle pauses it again).
+// First pointerdown/keydown anywhere unmutes and resumes playback, so interacting
+// with the page starts the music. Exception: a gesture aimed at the play/pause
+// button must NOT resume here - that click's own toggle handler starts playback
+// from the paused state, and resuming on the pointerdown would flip state twice
+// for the same click (play -> pause).
 function registerGestureUnlock() {
   if (gestureUnlockRegistered) return;
   gestureUnlockRegistered = true;
-  const unlock = () => {
+  const unlock = (event) => {
     window.removeEventListener("pointerdown", unlock);
     window.removeEventListener("keydown", unlock);
     gestureUnlockRegistered = false;
     miniPlayerAudio.muted = false;
+    const target = event.target;
+    const onPlayButton =
+      target instanceof Element && target.closest("#mini-player-play-pause");
+    if (!onPlayButton && miniPlayerAudio.paused) playMusic();
   };
   window.addEventListener("pointerdown", unlock, { once: true });
   window.addEventListener("keydown", unlock, { once: true });

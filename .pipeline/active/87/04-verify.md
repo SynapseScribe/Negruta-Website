@@ -62,6 +62,14 @@ Temporary Playwright script (verify-87e.mjs, deleted after the run), Firefox 128
 - Toggle semantics intact: second click pauses, third click plays.
 - A gesture off the controls (body click) no longer starts playback from a paused state.
 
+## Follow-up 5 verification (gesture resume restored)
+
+Temporary Playwright script (verify-87f.mjs, deleted after the run), Firefox 1280x800, three page sessions: **10/10 checks passed, 0 page errors.**
+
+- S1 (first gesture = play-button click): single click ends up playing and unmuted; toggle semantics intact (pause/play/pause).
+- S2 (first gesture = body click): interacting with the page starts playback and unmutes.
+- S3 (first gesture = key press): interacting with the page starts playback.
+
 ## Result
 
 PASS. The feature works as specified: seek bar + prev / play-pause / next buttons + hover-revealed vertical volume slider + playlist toggle, bottom-right, clear of the scrollbar, 80% deep-dark transparency, sticks on scroll, and the playlist appears above the seek bar in a matching transparent panel. Follow-up additions (hover-revealed playlist, always-visible now-playing line) and follow-up 2 (single music element, BGM = playlist track 0, autoplay policy) verified as above.

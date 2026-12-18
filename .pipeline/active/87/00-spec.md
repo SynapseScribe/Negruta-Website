@@ -139,3 +139,12 @@ src }`); the MP3 tracks live in the existing `assets/audio/` folder.
     toggle paused it again), making the button appear dead. Starting playback
     stays under the explicit controls (play button / playlist entries), each of
     which is itself a valid user gesture.
+
+## Follow-up 5 (2026-12-18): gesture resume restored (target-aware)
+
+14. Any first pointerdown/keydown gesture starts playback again (interacting with
+    the page must start the music), except when the gesture target is the
+    play/pause button itself: that click's own toggle starts playback from the
+    paused state, so resuming on its pointerdown would flip state twice.
+    Note: the HTML `autoplay` attribute is not a bypass - browsers apply the
+    same autoplay policy to it as to JS `play()`, so it adds nothing here.

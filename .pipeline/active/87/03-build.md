@@ -128,3 +128,14 @@ true)`), which fires for non-bubbling events. `window.bgmVideoState` is still
   or a playlist entry click, both user gestures, so `play()` runs with transient user
   activation even in browsers that block all autoplay. Fixes the single-click-on-play
   ending up paused (unlock started audio, the click's own toggle paused it again).
+
+## Follow-up 5 (2026-12-18): gesture resume restored (target-aware)
+
+- The unlock resumes playback on the first gesture again, but skips the resume when
+  `event.target.closest("#mini-player-play-pause")` matches: the play button's own
+  click handler starts playback from the paused state, so an unlock resume on its
+  pointerdown would flip state twice for that one click.
+- Unlock stays once-per-load by design: after the first gesture, playback control
+  belongs to the user (a later gesture must not yank music back after a pause).
+- The `autoplay` attribute on `<audio>` was deliberately not added: it is subject to
+  the identical autoplay policy as JS `play()` and would change nothing.
