@@ -14,4 +14,4 @@
 - #85 completed 2026-12-17: night-sky scrollbar (DOM overlay cat + sparkle trail), side panel mirrored to left edge. Stage files in .pipeline/done/85/.
 - #79 completed 2026-12-16: 29-joke pool at assets/lists/cat-jokes.json, schema {id,text,source,added}, extensible for future internet-sourced jokes.
 - #80 completed 2026-12-16: cat-jokes placeholder section (index.html + style.css) with assets/images/joke_cats.jpeg; empty speech bubbles await #81 joke injection.
-- #87 mini audio player: independent, no cross-dependencies. Spec written 2026-12-18 (.pipeline/active/87/00-spec.md); open questions: BGM coordination with js/bgm.js, touch-device volume bar, playlist metadata source, theme follow.
+- #87 completed 2026-12-18: mini audio player (js/mini-player.js, `#mini-player`) with seek bar, prev/play-pause/next, hover volume bar, playlist from assets/audio/playlist.json; fixed bottom-right, sticky on scroll, 80% transparency; BGM consolidated into the single player audio element (js/bgm.js removed); stage files in .pipeline/done/87/.
