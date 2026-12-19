@@ -37,6 +37,35 @@ existing Christmas carousel logic or equivalent).
   `once` (+`year`,`month`,`day`): a one-off historical date (Negruta's
   2011 birth from the Void) that must appear only in that exact year.
 
+## Data contract (delivered by #92, on master)
+
+Source of truth is the JSON files themselves; schema also documented in
+`.pipeline/done/92/03-build.md`.
+
+- `assets/lists/negruta-events.json` - `{version, categories[], events[],
+  surprisePool[]}`:
+  - `categories[]`: `{id, label, emoji, color}` - `color` is a hex string
+    used to tint the day's 6-hour bands (long-nap, siesta, snack-break,
+    alpaca-meeting, surprise).
+  - `events[]`: `{id, title, category, recurrence, bands?}` - every event
+    HAS a human-readable `title`; `bands` is optional.
+  - `recurrence` types (six): `daily`; `weekly` (+`weekday`, ISO
+    1=Mon..7=Sun); `monthly` (+`day`, clamp to month length); `yearly`
+    (+`month`,`day`); `nth-weekday` (+`weekday`,`n` (negative = from end),
+    optional `month`); `once` (+`year`,`month`,`day`) - matches only in that
+    exact year (eg. Negruta's 2011 birth from the Void).
+  - `bands`: `[startBand, endBandExclusive]` over 6-hour bands
+    (0=00-06, 1=06-12, 2=12-18, 3=18-24; end may be 4); omitted = all-day.
+  - `surprisePool[]`: `{title, category}` - flavour titles for the seeded
+    per-month surprise generation (seeded PRNG keyed by `YYYY-MM` so months
+    are deterministic and consistent when revisited).
+- `assets/lists/negruta-important-days.json` - `{version, days[]}`:
+  - `days[]`: `{id, title, emoji, recurrence}` - every important day HAS a
+    human-readable `title` (eg. "Negruta's re-birthday returning from the
+    Void", "Negruta's birthday - born from the Void") plus an `emoji`; the
+    same six recurrence types apply. 26 days total, including `negrutas-day`
+    (yearly Oct 27) and `negrutas-birthday-2011` (once, 2011-10-27).
+
 ## Out of scope
 
 - Page placement/placeholder (#94), countdown (#95), event data authoring
