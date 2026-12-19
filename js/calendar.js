@@ -287,6 +287,9 @@ function negrutaCalBuildCell(cell) {
   cellEl.className = "cal-cell";
   if (cell.weekday >= 6) cellEl.classList.add("cal-cell-weekend");
   if (cell.isToday) cellEl.classList.add("cal-cell-today");
+  if (cell.important.length > 0) {
+    cellEl.classList.add("cal-cell-important");
+  }
 
   const head = document.createElement("div");
   head.className = "cal-cell-head";
@@ -295,14 +298,13 @@ function negrutaCalBuildCell(cell) {
   dayNum.textContent = String(cell.day);
   head.appendChild(dayNum);
 
-  // All-day events + important days: emoji badges with tooltips.
+  // All-day events + all-day surprises: emoji badges with tooltips.
   const allDay = cell.events.filter((ev) => !ev.bands);
   const badges = [
     ...allDay.map((ev) => ({
       emoji: (negrutaCalCategories.get(ev.category) || {}).emoji || "•",
       title: ev.title
     })),
-    ...cell.important.map((imp) => ({ emoji: imp.emoji, title: imp.title })),
     ...cell.surprises
       .filter((s) => !s.bands)
       .map((s) => ({
@@ -318,6 +320,20 @@ function negrutaCalBuildCell(cell) {
     head.appendChild(span);
   }
   cellEl.appendChild(head);
+
+  // Important days: visible title rows (emoji + human-readable title).
+  if (cell.important.length > 0) {
+    const important = document.createElement("div");
+    important.className = "cal-important";
+    for (const imp of cell.important) {
+      const row = document.createElement("div");
+      row.className = "cal-important-title";
+      row.textContent = `${imp.emoji} ${imp.title}`;
+      row.title = imp.title;
+      important.appendChild(row);
+    }
+    cellEl.appendChild(important);
+  }
 
   const bands = document.createElement("div");
   bands.className = "cal-bands";

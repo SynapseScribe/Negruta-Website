@@ -1768,6 +1768,23 @@ body::-webkit-scrollbar {
   box-shadow: 0 0 10px rgba(212, 175, 55, 0.55);
 }
 
+.cal-cell-important {
+  border-color: var(--accent);
+}
+
+.cal-important {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.cal-important-title {
+  font-size: 0.62rem;
+  line-height: 1.15;
+  color: var(--accent);
+  overflow-wrap: anywhere;
+}
+
 .cal-cell-head {
   display: flex;
   align-items: center;
@@ -1903,6 +1920,10 @@ body::-webkit-scrollbar {
   .cal-badge,
   .cal-head-cell {
     font-size: 0.7rem;
+  }
+
+  .cal-important-title {
+    font-size: 0.55rem;
   }
 
   .cal-label {

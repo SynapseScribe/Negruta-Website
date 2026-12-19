@@ -40,6 +40,14 @@ Date: 2026-12-19. Branch: pipeline/93-calendar-component.
   intended final spot; #94 finalizes placement/mobile) + the
   `<script src="js/calendar.js">` tag.
 
+## Follow-up (user feedback on the PR)
+
+- Important days now render their **human-readable titles as visible text**
+  in the day cell (emoji + title, small gold rows under the day number,
+  `overflow-wrap: anywhere` for long titles), instead of emoji-only badges
+  behind a tooltip. Cells with important days get an accent border
+  (`.cal-cell-important`). Mobile font slimmer (0.55rem under 768px).
+
 ## Notes
 
 - No changes to generate-lists/pre-commit: both #92 JSON files are

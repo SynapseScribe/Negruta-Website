@@ -27,6 +27,11 @@ Date: 2026-12-19.
 - **Git**: `git status --verbose` reviewed; only intended files changed
   (index.html, style.css, js/calendar.js, pipeline docs).
 
+## Follow-up round (important-day titles)
+
+- eslint clean, prettier clean, node logic harness still passes after the
+  cell-builder change (generation logic untouched; rendering-only change).
+
 ## Pending (user-gated)
 
 - Live browser/responsive check via playwright - AGENTS 2.3 says only when
