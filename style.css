@@ -1499,6 +1499,18 @@ body::-webkit-scrollbar {
   color: var(--accent);
 }
 
+/* Keep track names clear of the night-sky scrollbar overlay while the
+   playlist is expanded: the overlay (.mini-player-playlist-scrollbar) sits
+   at the list's right edge and is 22px wide, so reserve its width plus
+   breathing room. The overlay is display:none on mobile (max-width: 768px,
+   see the .night-scrollbar media query), so the extra padding only applies
+   where the overlay is visible. */
+@media (min-width: 769px) {
+  .mini-player-playlist button {
+    padding-right: calc(22px + 0.75rem);
+  }
+}
+
 /* Hovering (or keyboard-focusing) the player reveals the playlist on
    hover-capable devices without needing the toggle button; the button still
    pins it open and remains the only reveal on touch devices. :focus-visible
