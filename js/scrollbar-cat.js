@@ -37,6 +37,8 @@
     cat.className = "scrollbar-cat";
     cat.textContent = "🐈‍⬛";
 
+    track.addEventListener("pointerdown", onTrackPointerDown);
+
     wrap.append(track, moon, thumb, cat);
     document.body.appendChild(wrap);
     update();
@@ -99,6 +101,25 @@
       spawnSparkle();
       sparkleThrottle = now;
     }
+  }
+
+  // Clicking the track (or the thumb, which sits on it) jumps the page to
+  // the position the click maps to, exactly like a native scrollbar track.
+  function onTrackPointerDown(event) {
+    const doc = document.documentElement;
+    const maxScroll = doc.scrollHeight - window.innerHeight;
+    if (maxScroll <= 0 || !wrap) return;
+
+    const trackH = wrap.clientHeight;
+    const thumbH = parseFloat(thumb.style.height) || 0;
+    const travel = trackH - thumbH;
+    if (travel <= 0) return;
+
+    const y = event.clientY - wrap.getBoundingClientRect().top;
+    // Map the click so the thumb centers on the pointer, clamped to [0, 1].
+    const ratio = Math.min(Math.max((y - thumbH / 2) / travel, 0), 1);
+
+    window.scrollTo(0, ratio * maxScroll);
   }
 
   function init() {

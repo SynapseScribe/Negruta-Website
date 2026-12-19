@@ -1228,10 +1228,15 @@ body::-webkit-scrollbar {
   pointer-events: none;
 }
 
-/* Track: rounded night-sky pill with baked-in stars */
+/* Track: rounded night-sky pill with baked-in stars.
+   pointer-events: auto re-enables clicks on this child despite the
+   parent overlay being pointer-events: none, so clicking the track
+   scrolls the page like a native scrollbar. */
 .night-scrollbar-track {
   position: absolute;
   inset: 0;
+  cursor: pointer;
+  pointer-events: auto;
   border-radius: 999px;
   background-color: #0a0a2e;
   background-image:
