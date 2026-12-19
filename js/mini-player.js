@@ -1,5 +1,5 @@
 // Mini audio player (#87): fixed bottom-right jukebox for the local playlist.
-// Playlist data: assets/audio/playlist/playlist.json ([{artist, title, src}]).
+// Playlist data: assets/audio/playlist/playlist.json (array of mp3 path strings).
 // Shuffle (on by default) builds a shuffled queue of every track at page load
 // (#89): next/prev walk the queue, so "previous" is a genuine previous song
 // and no-immediate-repeat is inherent. The now playing line scrolls like a
@@ -153,8 +153,11 @@ function setMiniPlayerMuted(muted) {
   if (miniPlayerStandbyDeck) miniPlayerStandbyDeck.audio.muted = muted;
 }
 
-function formatMiniPlayerTrack(track) {
-  return `${track.artist} - ${track.title}`;
+// Display label: the mp3 filename without its extension (the playlist is just
+// paths, so the filename IS the track name).
+function formatMiniPlayerTrack(src) {
+  const filename = src.replace(/^.*[\\/]/, "");
+  return filename.replace(/\.mp3$/i, "");
 }
 
 // --- shuffle queue (#89) ---
@@ -432,9 +435,7 @@ function getInitialTrackIndex() {
     ) {
       return 0;
     }
-    const index = miniPlayerTracks.findIndex(
-      (track) => track.src === saved.src
-    );
+    const index = miniPlayerTracks.indexOf(saved.src);
     return index === -1 ? 0 : index;
   } catch {
     return 0;
@@ -445,7 +446,7 @@ function saveLastPlayedTrack(track) {
   try {
     localStorage.setItem(
       MINI_PLAYER_LAST_TRACK_KEY,
-      JSON.stringify({ src: track.src, ts: Date.now() })
+      JSON.stringify({ src: track, ts: Date.now() })
     );
   } catch {
     // Storage unavailable (private mode etc.): last-played memory is optional.
@@ -485,7 +486,7 @@ function playQueuePos(newPos, { fadeMs = MINI_PLAYER_MANUAL_FADE_MS } = {}) {
   if (!active) return;
   active.gain = 1;
   applyDeckVolume(active);
-  active.audio.src = miniPlayerTracks[trackIndex].src;
+  active.audio.src = miniPlayerTracks[trackIndex];
   if (wasPlaying) {
     const attempt = active.audio.play();
     if (attempt && typeof attempt.catch === "function") {
@@ -579,7 +580,7 @@ async function initMiniPlayer() {
   const initialIndex = getInitialTrackIndex();
   miniPlayerQueuePos = Math.max(0, miniPlayerQueue.indexOf(initialIndex));
   setMiniPlayerCurrentTrack(initialIndex);
-  miniPlayerActiveDeck.audio.src = miniPlayerTracks[initialIndex].src;
+  miniPlayerActiveDeck.audio.src = miniPlayerTracks[initialIndex];
   applyDeckVolume(miniPlayerActiveDeck);
   registerGestureUnlock();
 
