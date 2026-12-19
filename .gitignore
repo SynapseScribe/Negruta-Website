@@ -3,3 +3,8 @@ graphify-out/
 package-lock.json
 .playwright-cli
 .data
+
+# Stray Windows AppLocker cache files: a process in the toolchain received
+# the literal, unexpanded path %SystemDrive%\ProgramData\... (POSIX shells
+# do not expand %VAR%) and wrote it as a path relative to the project root.
+/%SystemDrive%/
