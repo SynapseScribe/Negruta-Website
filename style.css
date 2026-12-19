@@ -1930,6 +1930,21 @@ body::-webkit-scrollbar {
     min-width: 8.5rem;
     font-size: 0.95rem;
   }
+
+  /* Touch targets: >=44px per platform guidelines (#94). */
+  .cal-nav-btn {
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0.4rem 1rem;
+  }
+}
+
+@media (pointer: coarse) {
+  /* Swiping months on touch devices must not select day numbers/badges. */
+  .cal-grid {
+    user-select: none;
+    -webkit-user-select: none;
+  }
 }
 
 @media (max-width: 480px) {

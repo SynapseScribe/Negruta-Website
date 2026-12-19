@@ -481,6 +481,36 @@ function negrutaCalInitCalendar(container) {
     negrutaCalShiftMonth(state, 1);
     if (state.data) negrutaCalRender(state);
   });
+
+  // Touch: horizontal swipe on the grid shifts months (#94). The gesture is
+  // ignored while the mount scrolls sideways natively (the <=480px fallback),
+  // so the two gestures never fight; Prev/Next buttons cover that case.
+  let touchStartX = 0;
+  let touchStartY = 0;
+  grid.addEventListener(
+    "touchstart",
+    (event) => {
+      const touch = event.changedTouches[0];
+      touchStartX = touch.clientX;
+      touchStartY = touch.clientY;
+    },
+    { passive: true }
+  );
+  grid.addEventListener(
+    "touchend",
+    (event) => {
+      // Only a dominant horizontal swipe counts, so vertical page scrolling
+      // never triggers a month change.
+      const touch = event.changedTouches[0];
+      const dx = touch.clientX - touchStartX;
+      const dy = touch.clientY - touchStartY;
+      if (Math.abs(dx) < 50 || Math.abs(dx) <= 2 * Math.abs(dy)) return;
+      if (container.scrollWidth > container.clientWidth + 4) return;
+      negrutaCalShiftMonth(state, dx < 0 ? 1 : -1);
+      if (state.data) negrutaCalRender(state);
+    },
+    { passive: true }
+  );
   todayBtn.addEventListener("click", () => {
     const current = new Date();
     state.year = current.getFullYear();
