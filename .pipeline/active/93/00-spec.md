@@ -33,6 +33,9 @@ existing Christmas carousel logic or equivalent).
   (in-memory + localStorage) for consistency.
 - Reuse carousel patterns from the Christmas video carousel if suitable,
   otherwise a simple prev/next month controller.
+- Recurrence evaluator must support all six types from #92, including
+  `once` (+`year`,`month`,`day`): a one-off historical date (Negruta's
+  2011 birth from the Void) that must appear only in that exact year.
 
 ## Out of scope
 

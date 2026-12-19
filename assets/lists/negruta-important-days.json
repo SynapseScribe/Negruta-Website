@@ -92,6 +92,18 @@
       "recurrence": { "type": "yearly", "month": 10, "day": 1 }
     },
     {
+      "id": "negrutas-day",
+      "title": "Negruta's re-birthday returning from the Void",
+      "emoji": "🎂",
+      "recurrence": { "type": "yearly", "month": 10, "day": 27 }
+    },
+    {
+      "id": "negrutas-birthday-2011",
+      "title": "Negruta's birthday - born from the Void",
+      "emoji": "🕳️",
+      "recurrence": { "type": "once", "year": 2011, "month": 10, "day": 27 }
+    },
+    {
       "id": "national-cat-day",
       "title": "National Cat Day",
       "emoji": "🐾",
