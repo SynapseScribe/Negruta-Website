@@ -529,6 +529,9 @@ function disableMiniPlayerControls() {
   ].forEach((control) => {
     if (control) control.disabled = true;
   });
+  // No playlist, no music, no bars: hide the visualizer row entirely.
+  const visualizer = document.getElementById("mini-player-visualizer");
+  if (visualizer) visualizer.hidden = true;
 }
 
 async function initMiniPlayer() {
@@ -571,6 +574,13 @@ async function initMiniPlayer() {
   const standbyEl = document.createElement("audio");
   standbyEl.preload = "auto";
   miniPlayerStandbyDeck = createDeck(standbyEl);
+
+  // Audio visualizer (js/audio-visualizer.js): tap BOTH deck elements so the
+  // bars keep moving through crossfades. The module degrades to an empty
+  // canvas if Web Audio is unavailable.
+  if (typeof window.initMiniPlayerVisualizer === "function") {
+    window.initMiniPlayerVisualizer([miniPlayerAudio, standbyEl]);
+  }
   miniPlayerUserVolume = miniPlayerAudio.volume;
   rebuildQueue();
 

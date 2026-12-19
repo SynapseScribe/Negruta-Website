@@ -1578,6 +1578,20 @@ body::-webkit-scrollbar {
   }
 }
 
+/* Audio visualizer row (drawn by js/audio-visualizer.js): a compact strip of
+   bars between the now-playing line and the controls. Hidden when the player
+   is disabled (playlist failed to load). */
+.mini-player-visualizer {
+  display: block;
+  width: 100%;
+  height: 26px;
+  margin: 0.1rem 0 0.3rem;
+}
+
+.mini-player-visualizer[hidden] {
+  display: none;
+}
+
 /* Controls row */
 .mini-player-controls {
   display: flex;
