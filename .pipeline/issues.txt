@@ -45,4 +45,4 @@
 92 - [Pipeline][FEATURE] Calendar events data: surprise events list + important days with emojis - CLOSED
 93 - [Pipeline][FEATURE] Calendar component: themed month grid, hour rows, month carousel navigation - CLOSED
 94 - [Pipeline][FEATURE] Calendar page integration: placeholder after Christmas Special + mobile support - CLOSED
-95 - [Pipeline][FEATURE] Countdown to next important Negruta day - OPEN
+95 - [Pipeline][FEATURE] Countdown to next important Negruta day - CLOSED
