@@ -3,7 +3,8 @@
   "scripts": {
     "lint": "eslint .",
     "format": "prettier --write .",
-    "generate-lists": "node scripts/generate-lists.mjs"
+    "generate-lists": "node scripts/generate-lists.mjs",
+    "prepare": "git config core.hooksPath .githooks"
   },
   "type": "module",
   "devDependencies": {

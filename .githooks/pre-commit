@@ -1,0 +1,12 @@
+#!/bin/sh
+# Pre-commit hook: keeps assets/lists file inventories in sync with the asset
+# directories (meow-sounds.json, playlist.json, negruta-images.json are generated
+# data - see scripts/generate-lists.mjs). Runs the generator and auto-stages the
+# result so the regenerated lists ride along in the commit being made.
+# Setup happens via the npm "prepare" script (core.hooksPath=.githooks).
+
+if ! npm run generate-lists --silent; then
+  echo "warning: generate-lists failed; committing without regenerated lists" >&2
+fi
+git add assets/lists 2>/dev/null
+exit 0

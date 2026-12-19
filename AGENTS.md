@@ -22,3 +22,4 @@
 
 - 5.0 SELF-IMPROVEMENT RULES
 	This (5.X) is the only section where you (the AI model) are allowed to modify/create lines in this file (AGENTS.md) with useful facts you have learned, that could help in the future.
+	5.1 The file-inventory lists in assets/lists (meow-sounds.json, playlist.json, negruta-images.json) are generated data: regenerate with `npm run generate-lists` (scripts/generate-lists.mjs scans the asset dirs, sorted, deterministic). A pre-commit hook (.githooks/pre-commit, wired via the npm `prepare` script setting core.hooksPath) auto-regenerates and stages them on every commit, so the lists can never drift from the directories. cat-jokes.json is hand-written content and is deliberately not generated.
