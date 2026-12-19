@@ -1664,7 +1664,7 @@ body::-webkit-scrollbar {
   }
 }
 
-/* ---- Negruta's Very Important Calendar (#93) ---- */
+/* ---- Negruta's Very Important Calendar (#93) + countdown (#95) ---- */
 
 .negruta-calendar {
   background-color: var(--card-bg);
@@ -1899,6 +1899,25 @@ body::-webkit-scrollbar {
   background: linear-gradient(160deg, #12351c, #1c5028 45%, #5a1420);
 }
 
+/* Countdown to the next important day (#95): pill banner above the grid. */
+.cal-countdown {
+  max-width: 34rem;
+  margin: 0 auto 1rem;
+  padding: 0.5rem 1.25rem;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background: rgba(212, 175, 55, 0.12);
+  color: var(--text);
+  text-align: center;
+  font-size: 1rem;
+  transition: background-color var(--transition-speed);
+}
+
+.cal-countdown-today {
+  background: rgba(212, 175, 55, 0.3);
+  font-weight: bold;
+}
+
 /* Mobile: slim cells, smaller type; grid scrolls sideways on very narrow
    screens so the 6-hour bands stay legible (full treatment: #94). */
 @media (max-width: 768px) {
@@ -1936,6 +1955,11 @@ body::-webkit-scrollbar {
     min-height: 44px;
     min-width: 44px;
     padding: 0.4rem 1rem;
+  }
+
+  .cal-countdown {
+    font-size: 0.85rem;
+    padding: 0.4rem 0.9rem;
   }
 }
 
