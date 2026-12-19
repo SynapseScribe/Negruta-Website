@@ -2,7 +2,8 @@
   "name": "negruta-project",
   "scripts": {
     "lint": "eslint .",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "generate-lists": "node scripts/generate-lists.mjs"
   },
   "type": "module",
   "devDependencies": {

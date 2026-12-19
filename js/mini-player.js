@@ -1,5 +1,5 @@
 // Mini audio player (#87): fixed bottom-right jukebox for the local playlist.
-// Playlist data: assets/audio/playlist/playlist.json (array of mp3 path strings).
+// Playlist data: assets/lists/playlist.json (array of mp3 path strings).
 // Shuffle (on by default) builds a shuffled queue of every track at page load
 // (#89): next/prev walk the queue, so "previous" is a genuine previous song
 // and no-immediate-repeat is inherent. The now playing line scrolls like a
@@ -19,7 +19,7 @@
 // (e.g. a click on the page background), which starts it audibly. Hover is
 // NOT a user-activation gesture, so it cannot unlock audible playback.
 
-const MINI_PLAYER_PLAYLIST_URL = "assets/audio/playlist/playlist.json";
+const MINI_PLAYER_PLAYLIST_URL = "assets/lists/playlist.json";
 // Last-played memory: on reload resume the remembered track for 1 hour, after
 // expiry (or first ever visit) the page always starts with track 0.
 const MINI_PLAYER_LAST_TRACK_KEY = "miniPlayerLastTrack";
