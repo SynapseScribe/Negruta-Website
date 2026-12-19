@@ -1226,6 +1226,8 @@ body::-webkit-scrollbar {
   width: 22px;
   z-index: 9999;
   pointer-events: none;
+  /* Never let the overlay participate in text selection drags. */
+  user-select: none;
 }
 
 /* Track: rounded night-sky pill with baked-in stars.
@@ -1237,6 +1239,8 @@ body::-webkit-scrollbar {
   inset: 0;
   cursor: pointer;
   pointer-events: auto;
+  /* Stop touch drags on the track from also scrolling the page. */
+  touch-action: none;
   border-radius: 999px;
   background-color: #0a0a2e;
   background-image:

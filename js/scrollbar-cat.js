@@ -1,71 +1,18 @@
 (() => {
   "use strict";
 
-  // Night sky scrollbar with black cat (#85).
-  // Native scrollbars are hidden (style.css); this builds a fixed overlay
-  // that mimics one: a starry night-sky track, a crescent moon inside it,
-  // a thumb tracking the scroll position, and a black cat riding the
-  // track with a sparkle trail (Nyan-Cat style). Works identically in
-  // Chrome, Edge and Firefox because it is plain DOM, not scrollbar CSS.
+  // Night sky scrollbar with black cat (#85). The shared overlay widget
+  // (js/night-scrollbar.js) builds the starry track, crescent moon, thumb
+  // and cat, and handles all interaction (click-to-jump, drag). This file
+  // only adds the Nyan-Cat style sparkle trail while the page scrolls.
 
   const reduceMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)"
   ).matches;
 
-  let wrap = null;
-  let thumb = null;
   let cat = null;
   const sparkles = [];
   const MAX_SPARKLES = 20;
-
-  function build() {
-    wrap = document.createElement("div");
-    wrap.className = "night-scrollbar";
-    wrap.setAttribute("aria-hidden", "true");
-
-    const track = document.createElement("div");
-    track.className = "night-scrollbar-track";
-
-    const moon = document.createElement("div");
-    moon.className = "night-scrollbar-moon";
-    moon.textContent = "🌙";
-
-    thumb = document.createElement("div");
-    thumb.className = "night-scrollbar-thumb";
-
-    cat = document.createElement("div");
-    cat.className = "scrollbar-cat";
-    cat.textContent = "🐈‍⬛";
-
-    track.addEventListener("pointerdown", onTrackPointerDown);
-
-    wrap.append(track, moon, thumb, cat);
-    document.body.appendChild(wrap);
-    update();
-  }
-
-  function update() {
-    if (!wrap) return;
-
-    const doc = document.documentElement;
-    const maxScroll = doc.scrollHeight - window.innerHeight;
-    const ratio =
-      maxScroll > 0 ? (window.scrollY || doc.scrollTop) / maxScroll : 0;
-
-    // Thumb height mirrors the viewport/content ratio; its top follows ratio.
-    const trackH = wrap.clientHeight;
-    const thumbH = Math.max(
-      40,
-      trackH * (window.innerHeight / doc.scrollHeight)
-    );
-    thumb.style.height = `${thumbH}px`;
-    thumb.style.top = `${ratio * (trackH - thumbH)}px`;
-
-    // Cat rides the track at the current scroll position, clamped inside.
-    const catH = cat.offsetHeight || 20;
-    const catTop = ratio * trackH - catH / 2;
-    cat.style.top = `${Math.min(Math.max(catTop, -catH / 2), trackH - catH / 2)}px`;
-  }
 
   function spawnSparkle() {
     if (reduceMotion || !cat) return;
@@ -93,8 +40,6 @@
   let sparkleThrottle = 0;
 
   function onScroll() {
-    update();
-
     // Sparkle trail while scrolling (throttled).
     const now = Date.now();
     if (now - sparkleThrottle > 80) {
@@ -103,29 +48,12 @@
     }
   }
 
-  // Clicking the track (or the thumb, which sits on it) jumps the page to
-  // the position the click maps to, exactly like a native scrollbar track.
-  function onTrackPointerDown(event) {
-    const doc = document.documentElement;
-    const maxScroll = doc.scrollHeight - window.innerHeight;
-    if (maxScroll <= 0 || !wrap) return;
-
-    const trackH = wrap.clientHeight;
-    const thumbH = parseFloat(thumb.style.height) || 0;
-    const travel = trackH - thumbH;
-    if (travel <= 0) return;
-
-    const y = event.clientY - wrap.getBoundingClientRect().top;
-    // Map the click so the thumb centers on the pointer, clamped to [0, 1].
-    const ratio = Math.min(Math.max((y - thumbH / 2) / travel, 0), 1);
-
-    window.scrollTo(0, ratio * maxScroll);
-  }
-
   function init() {
-    build();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", update, { passive: true });
+    const scrollbar = window.NightScrollbar.create({
+      scroller: window,
+      onScroll
+    });
+    cat = scrollbar.cat;
   }
 
   if (document.readyState === "loading") {

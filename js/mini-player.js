@@ -64,9 +64,6 @@ let miniPlayerFade = null; // { fromDeck, toDeck, startedAt, durationMs } | null
 let miniPlayerQueue = []; // track indices in play order
 let miniPlayerQueuePos = 0;
 let miniPlayerShuffleEnabled = true;
-// Night-sky scrollbar overlay for the playlist panel (see
-// buildPlaylistScrollbar below); null when the playlist failed to load.
-let miniPlayerPlaylistScrollbar = null;
 
 // --- video coordination + autoplay policy (consolidated from js/bgm.js) ---
 let activeVideos = 0;
@@ -348,69 +345,6 @@ function updateMiniPlayerVolumeButton() {
   miniPlayerVolumeButton.setAttribute("aria-label", muted ? "Unmute" : "Mute");
 }
 
-// The page hides native scrollbars everywhere in favour of the DOM overlay
-// built by js/scrollbar-cat.js; the playlist panel gets the same treatment so
-// both scrollbars look identical across engines. The overlay reuses the
-// .night-scrollbar* classes (starry track, glowing thumb, moon, cat); the
-// .mini-player-playlist-scrollbar modifier in style.css swaps the fixed edge
-// placement for absolute inside the playlist wrap.
-function buildPlaylistScrollbar() {
-  const wrap = document.querySelector(".mini-player-playlist-wrap");
-  if (!wrap) return null;
-
-  const overlay = document.createElement("div");
-  overlay.className = "night-scrollbar mini-player-playlist-scrollbar";
-  overlay.setAttribute("aria-hidden", "true");
-
-  const track = document.createElement("div");
-  track.className = "night-scrollbar-track";
-
-  const moon = document.createElement("div");
-  moon.className = "night-scrollbar-moon";
-  moon.textContent = "🌙";
-
-  const thumb = document.createElement("div");
-  thumb.className = "night-scrollbar-thumb";
-
-  const cat = document.createElement("div");
-  cat.className = "scrollbar-cat";
-  cat.textContent = "🐈‍⬛";
-
-  overlay.append(track, moon, thumb, cat);
-  wrap.appendChild(overlay);
-  return { overlay, thumb, cat };
-}
-
-// Mirrors the page scrollbar's geometry (js/scrollbar-cat.js): thumb height
-// tracks the visible/content ratio, thumb + cat follow the scroll position.
-function updatePlaylistScrollbar() {
-  if (!miniPlayerPlaylistScrollbar) return;
-  const { overlay, thumb, cat } = miniPlayerPlaylistScrollbar;
-  // Compact form (playlist collapsed): hide the whole overlay, otherwise the
-  // track border, moon and cat bleed through at zero height. The ResizeObserver
-  // on the list fires when it is revealed/hidden (toggle, hover, viewport),
-  // so this stays in sync without extra listeners.
-  if (miniPlayerPlaylist.clientHeight === 0) {
-    overlay.style.display = "none";
-    return;
-  }
-  overlay.style.display = "";
-  const scrollHeight = miniPlayerPlaylist.scrollHeight;
-  const maxScroll = scrollHeight - miniPlayerPlaylist.clientHeight;
-  const ratio = maxScroll > 0 ? miniPlayerPlaylist.scrollTop / maxScroll : 0;
-
-  const trackH = overlay.clientHeight;
-  const visibleRatio =
-    scrollHeight > 0 ? miniPlayerPlaylist.clientHeight / scrollHeight : 0;
-  const thumbH = Math.max(40, trackH * visibleRatio);
-  thumb.style.height = `${thumbH}px`;
-  thumb.style.top = `${ratio * (trackH - thumbH)}px`;
-
-  const catH = cat.offsetHeight || 20;
-  const catTop = ratio * trackH - catH / 2;
-  cat.style.top = `${Math.min(Math.max(catTop, -catH / 2), trackH - catH)}px`;
-}
-
 function highlightMiniPlayerTrack() {
   const buttons = miniPlayerPlaylist.querySelectorAll("button");
   buttons.forEach((button, index) => {
@@ -554,18 +488,19 @@ async function initMiniPlayer() {
 
   renderMiniPlayerPlaylist();
 
-  // Night-sky scrollbar overlay for the playlist panel (same look as the
-  // page scrollbar); scroll + ResizeObserver keep the thumb in sync when the
-  // panel is revealed/hidden or the viewport changes.
-  miniPlayerPlaylistScrollbar = buildPlaylistScrollbar();
-  if (miniPlayerPlaylistScrollbar) {
-    miniPlayerPlaylist.addEventListener("scroll", updatePlaylistScrollbar, {
-      passive: true
+  // Night-sky scrollbar overlay for the playlist panel: the shared widget
+  // (js/night-scrollbar.js) builds it and keeps thumb + cat in sync via its
+  // own scroll/ResizeObserver wiring, so it behaves exactly like the page
+  // scrollbar (click-to-jump, live drag). The
+  // .mini-player-playlist-scrollbar modifier in style.css swaps the fixed
+  // edge placement for absolute inside the playlist wrap.
+  const playlistWrap = document.querySelector(".mini-player-playlist-wrap");
+  if (playlistWrap) {
+    window.NightScrollbar.create({
+      scroller: miniPlayerPlaylist,
+      target: playlistWrap,
+      modifier: "mini-player-playlist-scrollbar"
     });
-    if ("ResizeObserver" in window) {
-      new ResizeObserver(updatePlaylistScrollbar).observe(miniPlayerPlaylist);
-    }
-    updatePlaylistScrollbar();
   }
 
   // Dual-deck setup (#89): the existing element is deck A; deck B is created
