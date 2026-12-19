@@ -21,7 +21,7 @@
 ##### Models:
 
 - Open Source models:
-  - LM Studio: Qwen 3.8 35B A3B (100K tokens context), Qwen 3.6 27B (main) / + MTP Q3_K_S (unsloth), Gemma 4 26B A4B QAT, Qwen 3.8 27B, Qwen 4 35B
+  - LM Studio: Qwen 3.8, Qwen 3.6 27B (main) / + MTP Q3_K_S (unsloth), Gemma 4 26B A4B QAT, Qwen 3.8 27B, Qwen 4 35B A3B (100K tokens context)
   - Ollama: Qwen 3.6
 - Cloud: gpt-6 luna, gpt-5-mini with reasoning (duck.ai), Gemini 3.5-flash (Gemini), claude-haiku-4.5 (copilot)
 
