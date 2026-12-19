@@ -10,22 +10,22 @@
 
 ## Tech Stack used to generate the website:
 
-##### Coding Platforms / IDEs: OpenCode, Vscodium
+##### Coding Platforms / IDEs: LM Studio Bionic, OpenCode, Vscodium
 
 ##### Local LLM Runtimes: LM Studio, Ollama, Odysseus
 
-##### AI-Powered Assistants: Copilot
+##### Cloud AI-Powered Assistants: Copilot, Duck.ai, Gemini
 
 ##### Code Editors: Notepad++, Zed
 
 ##### Models:
 
 - Open Source models:
-  - LM Studio: Qwen 3.6 27B (main) / + MTP Q3_K_S (unsloth), Gemma 4 26B A4B QAT, Qwen 3.8 27B, Qwen 4 35B
+  - LM Studio: Qwen 3.8 35B A3B (100K tokens context), Qwen 3.6 27B (main) / + MTP Q3_K_S (unsloth), Gemma 4 26B A4B QAT, Qwen 3.8 27B, Qwen 4 35B
   - Ollama: Qwen 3.6
-- Cloud: gpt-5-mini with reasoning (duck.ai), Gemini 3.5-flash (Gemini), claude-haiku-4.5 (copilot)
+- Cloud: gpt-6 luna, gpt-5-mini with reasoning (duck.ai), Gemini 3.5-flash (Gemini), claude-haiku-4.5 (copilot)
 
-##### Skills: Graphify
+##### Skills: Graphify, Pipeline
 
 ##### AI Tools used in Opencode: bash (pwsh), edit, write, read, grep, glob, todowrite, webfetch, websearch, question
 
@@ -33,7 +33,7 @@
 
 ##### Testing Platform: playwright
 
-##### TTS: Handy, Model: Parakeet v3
+##### TTS: Handy, Model: Parakeet v3, Parakeet Unified English 0.6B
 
 ##### Platform: Windows 11 25H2, Terminal
 
