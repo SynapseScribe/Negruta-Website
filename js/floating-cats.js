@@ -103,7 +103,28 @@ const catFacts = [
   "A cat's eyes contain 200,000 rods per square millimeter for night vision.",
   "Cats were considered sacred by the Vikings and traveled with them on ships.",
   "A cat's brain is 90% similar to a human brain.",
-  "Cats have a unique ability to slow their heart rate when resting."
+  "Cats have a unique ability to slow their heart rate when resting.",
+  "The world's first cat show was held in 1871 at the Crystal Palace in London.",
+  "Stubbs, an orange tabby, was mayor of Talkeetna, Alaska, for 20 years (1997-2017).",
+  "Unsinkable Sam the cat survived the sinking of three ships during World War II.",
+  "Cheetahs can purr, but they cannot roar.",
+  "The English word 'cat' comes from the Late Latin word 'cattus'.",
+  "An adult cat has 30 teeth, while kittens are born with 26 baby teeth.",
+  "Only about two-thirds of cats react to catnip; the active compound nepetalactone comes from the mint family.",
+  "Cats are crepuscular, meaning they are most active at dawn and dusk.",
+  "A group of kittens is called a kindle; an adult female cat is a queen and a male is a tom.",
+  "Ernest Hemingway kept more than 60 cats in Key West, most of them polydactyl (with extra toes).",
+  "A cat's normal body temperature is 100.5-102.5 degrees Fahrenheit, higher than a human's.",
+  "Cats greet each other by touching noses, and a raised tail is a friendly signal.",
+  "A slow blink from a cat is a sign of trust and affection - you can slow-blink right back at her.",
+  "The Turkish Van breed is nicknamed the 'swimming cat' because it loves water.",
+  "The longest-lived cat on record, Cracker from England, lived to be 38 years old.",
+  "Ancient Egyptians shaved their eyebrows as a sign of mourning when a family cat died.",
+  "A cat's paws can smell like popcorn thanks to a compound identical to the one that gives popcorn its aroma.",
+  "Cats can hear frequencies up to about 64,000 hertz, while humans hear up to about 20,000.",
+  "Cats can rotate their hind paws 180 degrees, letting them climb down trees headfirst.",
+  "On Japan's Aoshima island, cats outnumber humans.",
+  "The Manx cat breed is born without a tail due to a genetic mutation."
 ];
 
 let currentBubble = null;
