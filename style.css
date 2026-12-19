@@ -1663,3 +1663,260 @@ body::-webkit-scrollbar {
     animation: none;
   }
 }
+
+/* ---- Negruta's Very Important Calendar (#93) ---- */
+
+.negruta-calendar {
+  background-color: var(--card-bg);
+  padding: 2rem;
+  border-radius: 15px;
+  margin-top: 3rem;
+  border: 1px solid var(--accent);
+  transition: background-color var(--transition-speed);
+}
+
+.negruta-calendar h3 {
+  color: var(--accent);
+  text-align: center;
+}
+
+.cal-mount {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.cal-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.cal-nav-btn {
+  background: rgba(212, 175, 55, 0.12);
+  color: var(--text);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  padding: 0.4rem 0.9rem;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition:
+    background-color var(--transition-speed),
+    transform var(--transition-speed);
+}
+
+.cal-nav-btn:hover {
+  background: rgba(212, 175, 55, 0.3);
+  transform: translateY(-1px);
+}
+
+.cal-label {
+  min-width: 11rem;
+  text-align: center;
+  font-weight: bold;
+  font-size: 1.1rem;
+  color: var(--accent);
+}
+
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  padding: 0.75rem;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  transition: background var(--transition-speed);
+}
+
+.cal-head-cell {
+  text-align: center;
+  font-weight: bold;
+  font-size: 0.85rem;
+  padding: 0.35rem 0;
+  color: var(--text);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
+}
+
+.cal-head-weekend {
+  color: #ffd76a;
+}
+
+.cal-blank {
+  min-height: 4.5rem;
+}
+
+.cal-cell {
+  background: rgba(0, 0, 0, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 0.3rem;
+  min-height: 4.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.cal-cell-weekend {
+  background: rgba(212, 175, 55, 0.14);
+}
+
+.cal-cell-today {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+  box-shadow: 0 0 10px rgba(212, 175, 55, 0.55);
+}
+
+.cal-cell-head {
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
+  flex-wrap: wrap;
+  min-height: 1.3rem;
+}
+
+.cal-daynum {
+  font-size: 0.85rem;
+  font-weight: bold;
+  color: var(--text);
+  margin-right: 0.15rem;
+}
+
+.cal-cell-today .cal-daynum {
+  color: var(--accent);
+}
+
+.cal-badge {
+  font-size: 0.85rem;
+  cursor: help;
+}
+
+.cal-bands {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+}
+
+.cal-band {
+  flex: 1;
+  min-height: 0.55rem;
+  border-radius: 3px;
+  position: relative;
+  cursor: help;
+}
+
+.cal-band-empty {
+  background: rgba(255, 255, 255, 0.05);
+  cursor: default;
+}
+
+.cal-band-overlay {
+  position: absolute;
+  inset: 1px;
+  border: 1px dashed;
+  border-radius: 3px;
+  cursor: help;
+}
+
+.cal-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  justify-content: center;
+  margin-top: 0.75rem;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.cal-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.cal-legend-swatch {
+  display: inline-block;
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+/* Month themes: one seasonal gradient per month (1=Jan .. 12=Dec). */
+.cal-theme-1 {
+  background: linear-gradient(160deg, #16283e, #2a4a66 60%, #1c3550);
+}
+.cal-theme-2 {
+  background: linear-gradient(160deg, #3e1626, #662a44 60%, #501c33);
+}
+.cal-theme-3 {
+  background: linear-gradient(160deg, #163e22, #2a6640 60%, #1c5030);
+}
+.cal-theme-4 {
+  background: linear-gradient(160deg, #243e16, #44662a 60%, #33501c);
+}
+.cal-theme-5 {
+  background: linear-gradient(160deg, #163e3a, #2a665e 60%, #1c5048);
+}
+.cal-theme-6 {
+  background: linear-gradient(160deg, #3e3a16, #665e2a 60%, #50481c);
+}
+.cal-theme-7 {
+  background: linear-gradient(160deg, #16223e, #2a3a66 60%, #1c2c50);
+}
+.cal-theme-8 {
+  background: linear-gradient(160deg, #3e2a16, #66482a 60%, #50381c);
+}
+.cal-theme-9 {
+  background: linear-gradient(160deg, #3e1616, #662a2a 60%, #501c1c);
+}
+.cal-theme-10 {
+  background: linear-gradient(160deg, #2a163e, #4a2a66 60%, #381c50);
+}
+.cal-theme-11 {
+  background: linear-gradient(160deg, #24242e, #3e3e50 60%, #2c2c3a);
+}
+.cal-theme-12 {
+  background: linear-gradient(160deg, #12351c, #1c5028 45%, #5a1420);
+}
+
+/* Mobile: slim cells, smaller type; grid scrolls sideways on very narrow
+   screens so the 6-hour bands stay legible (full treatment: #94). */
+@media (max-width: 768px) {
+  .negruta-calendar {
+    padding: 1rem 0.5rem;
+  }
+
+  .cal-grid {
+    gap: 3px;
+    padding: 0.4rem;
+  }
+
+  .cal-cell,
+  .cal-blank {
+    min-height: 3.4rem;
+  }
+
+  .cal-daynum,
+  .cal-badge,
+  .cal-head-cell {
+    font-size: 0.7rem;
+  }
+
+  .cal-label {
+    min-width: 8.5rem;
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .cal-mount {
+    overflow-x: auto;
+  }
+
+  .cal-grid {
+    min-width: 340px;
+  }
+}
