@@ -18,10 +18,16 @@ Date: 2026-12-19. Branch: pipeline/92-calendar-events-data.
   - `surprisePool[]` (12 titles) for the seeded per-month surprise generator
     that #93 will implement.
 - **`assets/lists/negruta-important-days.json`** (new):
-  - `version: 1`, `days[]` (9): New Year's Day, Valentine's Day, April
-    Fools', National Alpaca Day (6/6), International Cat Day (8/17),
-    Halloween, Christmas Eve, Christmas Day, New Year's Eve - each with an
-    emoji and a `yearly` recurrence.
+  - `version: 1`, `days[]` (24): New Year's Day, National Pizza Day (2/9),
+    Valentine's Day, Pi Day (3/14), Spring Equinox (3/20), April Fools',
+    Earth Day (4/22), May the 4th (5/4), Cinco de Mayo (5/5), Mother's Day
+    (2nd Sunday of May), National Alpaca Day (6/6), Father's Day (3rd Sunday
+    of June), International Cat Day (8/17), Autumn Equinox (9/22),
+    International Coffee Day (10/1), National Cat Day (10/29), Halloween,
+    Thanksgiving (4th Thursday of Nov), Guy Fawkes Night (11/5), Winter
+    Solstice (12/21), Christmas Eve, Christmas Day, Boxing Day (12/26),
+    New Year's Eve - each with an emoji; `yearly` fixed dates except the
+    three floating ones which use `nth-weekday`.
 
 ## Schema (as built)
 

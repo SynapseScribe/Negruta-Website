@@ -8,10 +8,28 @@
       "recurrence": { "type": "yearly", "month": 1, "day": 1 }
     },
     {
+      "id": "national-pizza-day",
+      "title": "National Pizza Day",
+      "emoji": "🍕",
+      "recurrence": { "type": "yearly", "month": 2, "day": 9 }
+    },
+    {
       "id": "valentines-day",
       "title": "Valentine's Day",
       "emoji": "💝",
       "recurrence": { "type": "yearly", "month": 2, "day": 14 }
+    },
+    {
+      "id": "pi-day",
+      "title": "Pi Day",
+      "emoji": "🥧",
+      "recurrence": { "type": "yearly", "month": 3, "day": 14 }
+    },
+    {
+      "id": "spring-equinox",
+      "title": "Spring Equinox",
+      "emoji": "🌸",
+      "recurrence": { "type": "yearly", "month": 3, "day": 20 }
     },
     {
       "id": "april-fools-day",
@@ -20,10 +38,40 @@
       "recurrence": { "type": "yearly", "month": 4, "day": 1 }
     },
     {
+      "id": "earth-day",
+      "title": "Earth Day",
+      "emoji": "🌍",
+      "recurrence": { "type": "yearly", "month": 4, "day": 22 }
+    },
+    {
+      "id": "star-wars-day",
+      "title": "May the 4th (Star Wars Day)",
+      "emoji": "🛰️",
+      "recurrence": { "type": "yearly", "month": 5, "day": 4 }
+    },
+    {
+      "id": "cinco-de-mayo",
+      "title": "Cinco de Mayo",
+      "emoji": "🌮",
+      "recurrence": { "type": "yearly", "month": 5, "day": 5 }
+    },
+    {
+      "id": "mothers-day",
+      "title": "Mother's Day",
+      "emoji": "💐",
+      "recurrence": { "type": "nth-weekday", "weekday": 7, "n": 2, "month": 5 }
+    },
+    {
       "id": "national-alpaca-day",
       "title": "National Alpaca Day",
       "emoji": "🦙",
       "recurrence": { "type": "yearly", "month": 6, "day": 6 }
+    },
+    {
+      "id": "fathers-day",
+      "title": "Father's Day",
+      "emoji": "👔",
+      "recurrence": { "type": "nth-weekday", "weekday": 7, "n": 3, "month": 6 }
     },
     {
       "id": "international-cat-day",
@@ -32,10 +80,46 @@
       "recurrence": { "type": "yearly", "month": 8, "day": 17 }
     },
     {
+      "id": "autumn-equinox",
+      "title": "Autumn Equinox",
+      "emoji": "🍂",
+      "recurrence": { "type": "yearly", "month": 9, "day": 22 }
+    },
+    {
+      "id": "international-coffee-day",
+      "title": "International Coffee Day",
+      "emoji": "☕",
+      "recurrence": { "type": "yearly", "month": 10, "day": 1 }
+    },
+    {
+      "id": "national-cat-day",
+      "title": "National Cat Day",
+      "emoji": "🐾",
+      "recurrence": { "type": "yearly", "month": 10, "day": 29 }
+    },
+    {
       "id": "halloween",
       "title": "Halloween",
       "emoji": "🎃",
       "recurrence": { "type": "yearly", "month": 10, "day": 31 }
+    },
+    {
+      "id": "thanksgiving",
+      "title": "Thanksgiving",
+      "emoji": "🦃",
+      "recurrence": { "type": "nth-weekday", "weekday": 4, "n": 4, "month": 11 }
+    },
+    {
+      "id": "guy-fawkes-night",
+      "title": "Guy Fawkes Night",
+      "emoji": "🎇",
+      "recurrence": { "type": "yearly", "month": 11, "day": 5 }
+    },
+    {
+      "id": "winter-solstice",
+      "title": "Winter Solstice",
+      "emoji": "❄️",
+      "recurrence": { "type": "yearly", "month": 12, "day": 21 }
     },
     {
       "id": "christmas-eve",
@@ -48,6 +132,12 @@
       "title": "Christmas Day",
       "emoji": "🎄",
       "recurrence": { "type": "yearly", "month": 12, "day": 25 }
+    },
+    {
+      "id": "boxing-day",
+      "title": "Boxing Day",
+      "emoji": "🛍️",
+      "recurrence": { "type": "yearly", "month": 12, "day": 26 }
     },
     {
       "id": "new-years-eve",
