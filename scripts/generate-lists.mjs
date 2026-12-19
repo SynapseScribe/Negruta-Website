@@ -18,7 +18,8 @@ function listFiles(dir, { exts } = {}) {
   const prefix = `${dir}${sep}`.replace(/\\/g, "/");
   return readdirSync(join(root, dir))
     .filter((name) => {
-      if (exts) return exts.includes(name.slice(name.lastIndexOf(".")).toLowerCase());
+      if (exts)
+        return exts.includes(name.slice(name.lastIndexOf(".")).toLowerCase());
       return true;
     })
     .map((name) => `${prefix}${name}`.replace(/\\/g, "/"))
@@ -41,6 +42,10 @@ const lists = [
 ];
 
 for (const { file, entries } of lists) {
-  writeFileSync(join(root, file), `${JSON.stringify(entries, null, 2)}\n`, "utf8");
+  writeFileSync(
+    join(root, file),
+    `${JSON.stringify(entries, null, 2)}\n`,
+    "utf8"
+  );
   console.log(`${file}: ${entries.length} entries`);
 }

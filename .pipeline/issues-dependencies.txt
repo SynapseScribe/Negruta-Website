@@ -4,7 +4,7 @@
 
 - #78 cat jokes feature (epic): #79 DONE (2026-12-16) -> #80 DONE (2026-12-16) -> #81 DONE (2026-12-17). Epic CLOSED 2026-12-17.
 
-- #91 Negruta "very important" calendar (epic, opened 2026-12-19): #92 events data -> #93 calendar component -> #94 page integration (placeholder after Christmas Special + mobile); #95 countdown depends on #92 only.
+- #91 Negruta "very important" calendar (epic, opened 2026-12-19): #92 events data DONE (2026-12-19, merged to master via PR #96) -> #93 calendar component -> #94 page integration (placeholder after Christmas Special + mobile); #95 countdown depends on #92 only (unblocked now that #92 is merged).
 
 ## Dependencies
 

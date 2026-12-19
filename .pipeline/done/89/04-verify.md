@@ -14,7 +14,7 @@
 - Seek bar + timeupdate bound per deck, guarded by `deck === miniPlayerActiveDeck`.
 - Play/pause icon reads the active deck; updated on every deck swap.
 - Volume: slider/wheel write `miniPlayerUserVolume`; effective element volume =
-  userVolume * fadeGain, clamped - fade never clobbers user volume; mute hits both decks.
+  userVolume \* fadeGain, clamped - fade never clobbers user volume; mute hits both decks.
 - Pause (button or video coordination) pauses both decks and cancels any fade;
   resume restarts cleanly (fade window re-opens from timeupdate).
 - Queue: Fisher-Yates shuffle permutation; next/prev wrap both ways; toggling

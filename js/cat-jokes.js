@@ -18,7 +18,9 @@ function pickJokeIndex(catIndex) {
 
 function playCatMeow() {
   if (meowPool.length === 0) return; // pool not loaded yet
-  const audio = new Audio(meowPool[Math.floor(Math.random() * meowPool.length)]);
+  const audio = new Audio(
+    meowPool[Math.floor(Math.random() * meowPool.length)]
+  );
   audio.play().catch((error) => console.log("Audio play failed:", error));
 }
 

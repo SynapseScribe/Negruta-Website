@@ -1,6 +1,6 @@
 ---
 name: pipeline
-description: Use when the user asks to create GitHub issue(s) for task(s), or says "work on issue <#>", "work on the next issue", "abort issue <#>", "delete issue <#>", or "lookin crispy". Drives the issue -> branch -> stage -> PR -> merge pipeline for this repo.
+description: Use when the user asks to create GitHub issue(s) or features for task(s), or says "work on issue <#>", "work on the next issue", "abort issue <#>", "delete issue <#>", or "lookin crispy". Drives the issue -> branch -> stage -> PR -> merge pipeline for this repo.
 ---
 
 # Pipeline system

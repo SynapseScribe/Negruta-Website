@@ -45,9 +45,7 @@
       const root = document.documentElement;
       return {
         scrollHeight: isWindow ? root.scrollHeight : scroller.scrollHeight,
-        clientHeight: isWindow
-          ? window.innerHeight
-          : scroller.clientHeight,
+        clientHeight: isWindow ? window.innerHeight : scroller.clientHeight,
         scrollTop: isWindow
           ? window.scrollY || root.scrollTop
           : scroller.scrollTop
@@ -72,10 +70,7 @@
       const maxScroll = m.scrollHeight - m.clientHeight;
       const ratio = maxScroll > 0 ? m.scrollTop / maxScroll : 0;
 
-      const thumbH = Math.max(
-        40,
-        trackH * (m.clientHeight / m.scrollHeight)
-      );
+      const thumbH = Math.max(40, trackH * (m.clientHeight / m.scrollHeight));
       thumb.style.height = `${thumbH}px`;
       thumb.style.top = `${ratio * (trackH - thumbH)}px`;
 

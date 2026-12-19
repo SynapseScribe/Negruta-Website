@@ -42,7 +42,7 @@
 87 - [Pipeline][FEATURE] Mini audio player fixed at bottom right with seek bar, controls and playlist - CLOSED
 89 - [Pipeline][FEATURE] MP3 player crossfade between playlist tracks - CLOSED
 91 - [Pipeline][FEATURE] Negruta "very important" calendar (epic) - OPEN
-92 - [Pipeline][FEATURE] Calendar events data: surprise events list + important days with emojis - OPEN
+92 - [Pipeline][FEATURE] Calendar events data: surprise events list + important days with emojis - CLOSED
 93 - [Pipeline][FEATURE] Calendar component: themed month grid, hour rows, month carousel navigation - OPEN
 94 - [Pipeline][FEATURE] Calendar page integration: placeholder after Christmas Special + mobile support - OPEN
 95 - [Pipeline][FEATURE] Countdown to next important Negruta day - OPEN
