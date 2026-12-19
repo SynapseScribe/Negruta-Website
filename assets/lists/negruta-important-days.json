@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "days": [
+    {
+      "id": "new-years-day",
+      "title": "New Year's Day",
+      "emoji": "🎆",
+      "recurrence": { "type": "yearly", "month": 1, "day": 1 }
+    },
+    {
+      "id": "valentines-day",
+      "title": "Valentine's Day",
+      "emoji": "💝",
+      "recurrence": { "type": "yearly", "month": 2, "day": 14 }
+    },
+    {
+      "id": "april-fools-day",
+      "title": "April Fools' Day",
+      "emoji": "🤡",
+      "recurrence": { "type": "yearly", "month": 4, "day": 1 }
+    },
+    {
+      "id": "national-alpaca-day",
+      "title": "National Alpaca Day",
+      "emoji": "🦙",
+      "recurrence": { "type": "yearly", "month": 6, "day": 6 }
+    },
+    {
+      "id": "international-cat-day",
+      "title": "International Cat Day",
+      "emoji": "🐱",
+      "recurrence": { "type": "yearly", "month": 8, "day": 17 }
+    },
+    {
+      "id": "halloween",
+      "title": "Halloween",
+      "emoji": "🎃",
+      "recurrence": { "type": "yearly", "month": 10, "day": 31 }
+    },
+    {
+      "id": "christmas-eve",
+      "title": "Christmas Eve",
+      "emoji": "🎁",
+      "recurrence": { "type": "yearly", "month": 12, "day": 24 }
+    },
+    {
+      "id": "christmas-day",
+      "title": "Christmas Day",
+      "emoji": "🎄",
+      "recurrence": { "type": "yearly", "month": 12, "day": 25 }
+    },
+    {
+      "id": "new-years-eve",
+      "title": "New Year's Eve",
+      "emoji": "🥂",
+      "recurrence": { "type": "yearly", "month": 12, "day": 31 }
+    }
+  ]
+}

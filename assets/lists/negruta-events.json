@@ -1,0 +1,125 @@
+{
+  "version": 1,
+  "categories": [
+    {
+      "id": "long-nap",
+      "label": "Ultra-long nap",
+      "emoji": "😴",
+      "color": "#5b4a9e"
+    },
+    {
+      "id": "siesta",
+      "label": "Siesta",
+      "emoji": "💤",
+      "color": "#4a7fb5"
+    },
+    {
+      "id": "snack-break",
+      "label": "Snack break",
+      "emoji": "🍪",
+      "color": "#d98e32"
+    },
+    {
+      "id": "alpaca-meeting",
+      "label": "Meeting the alpacas",
+      "emoji": "🦙",
+      "color": "#3f9e7d"
+    },
+    {
+      "id": "surprise",
+      "label": "Surprise event",
+      "emoji": "🎉",
+      "color": "#c2517f"
+    }
+  ],
+  "events": [
+    {
+      "id": "midnight-mega-nap",
+      "title": "Midnight mega-nap",
+      "category": "long-nap",
+      "recurrence": { "type": "daily" },
+      "bands": [0, 1]
+    },
+    {
+      "id": "morning-ultra-long-nap",
+      "title": "Morning ultra-long nap",
+      "category": "long-nap",
+      "recurrence": { "type": "daily" },
+      "bands": [1, 2]
+    },
+    {
+      "id": "post-lunch-siesta",
+      "title": "Post-lunch siesta",
+      "category": "siesta",
+      "recurrence": { "type": "daily" },
+      "bands": [2, 3]
+    },
+    {
+      "id": "morning-snack-break",
+      "title": "Morning snack break",
+      "category": "snack-break",
+      "recurrence": { "type": "daily" },
+      "bands": [1, 2]
+    },
+    {
+      "id": "evening-snack-raid",
+      "title": "Evening snack raid",
+      "category": "snack-break",
+      "recurrence": { "type": "daily" },
+      "bands": [3, 4]
+    },
+    {
+      "id": "wednesday-alpaca-meeting",
+      "title": "Alpaca meeting hour",
+      "category": "alpaca-meeting",
+      "recurrence": { "type": "weekly", "weekday": 3 },
+      "bands": [2, 3]
+    },
+    {
+      "id": "saturday-zoomies",
+      "title": "Saturday zoomies hour",
+      "category": "surprise",
+      "recurrence": { "type": "weekly", "weekday": 6 },
+      "bands": [1, 2]
+    },
+    {
+      "id": "first-of-month-mega-nap",
+      "title": "First-of-the-month mega nap",
+      "category": "long-nap",
+      "recurrence": { "type": "monthly", "day": 1 },
+      "bands": [0, 2]
+    },
+    {
+      "id": "last-sunday-cuddle-pile",
+      "title": "Last-Sunday cuddle pile",
+      "category": "siesta",
+      "recurrence": { "type": "nth-weekday", "weekday": 7, "n": -1 }
+    },
+    {
+      "id": "summer-solstice-super-siesta",
+      "title": "Summer solstice super-siesta",
+      "category": "siesta",
+      "recurrence": { "type": "yearly", "month": 6, "day": 21 }
+    },
+    {
+      "id": "winter-comfort-day",
+      "title": "Winter comfort-day marathon",
+      "category": "long-nap",
+      "recurrence": { "type": "yearly", "month": 1, "day": 15 }
+    }
+  ],
+  "surprisePool": [
+    { "title": "Unexpected alpaca visit", "category": "alpaca-meeting" },
+    { "title": "Spontaneous treat fountain", "category": "snack-break" },
+    { "title": "Blanket fort construction", "category": "surprise" },
+    { "title": "Sunbeam chase session", "category": "surprise" },
+    { "title": "Cardboard box unveiling", "category": "surprise" },
+    { "title": "Impromptu catnip tea party", "category": "snack-break" },
+    { "title": "Laser pointer tournament", "category": "surprise" },
+    { "title": "Yarn architecture class", "category": "surprise" },
+    { "title": "Mystery kibble tasting", "category": "snack-break" },
+    { "title": "Window throne birdwatching", "category": "siesta" },
+    { "title": "Midnight zoomies flash mob", "category": "surprise" },
+    { "title": "Grooming session swap", "category": "siesta" }
+  ]
+}
