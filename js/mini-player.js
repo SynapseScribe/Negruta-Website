@@ -244,7 +244,7 @@ function cancelFade() {
 function crossfadeTo(trackIndex, fadeMs) {
   const standby = miniPlayerStandbyDeck;
   if (!standby) return;
-  standby.audio.src = miniPlayerTracks[trackIndex].src;
+  standby.audio.src = miniPlayerTracks[trackIndex];
   standby.gain = 0;
   applyDeckVolume(standby);
   const attempt = standby.audio.play();
