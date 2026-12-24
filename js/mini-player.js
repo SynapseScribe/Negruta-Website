@@ -80,6 +80,17 @@ function onVideoStop() {
   if (activeVideos === 0) playMusic();
 }
 
+// Videos marked data-hover-play (the Friends-section portraits, managed by
+// js/friends-video.js) are excluded from the automatic coordination: their
+// silent hover playback must NOT pause the music. They pause/resume it
+// explicitly via window.bgmVideoState only when clicked for sound.
+function isAutoCoordinatedVideo(target) {
+  return (
+    target instanceof HTMLVideoElement &&
+    !target.hasAttribute("data-hover-play")
+  );
+}
+
 // Audible autoplay can be blocked until a user gesture. We never fall back to
 // muted playback (the player must default to unmuted), so when blocked the
 // audio just stays paused; the gesture unlock listener registered on init
@@ -536,21 +547,21 @@ async function initMiniPlayer() {
   document.addEventListener(
     "play",
     (event) => {
-      if (event.target instanceof HTMLVideoElement) onVideoStart();
+      if (isAutoCoordinatedVideo(event.target)) onVideoStart();
     },
     true
   );
   document.addEventListener(
     "pause",
     (event) => {
-      if (event.target instanceof HTMLVideoElement) onVideoStop();
+      if (isAutoCoordinatedVideo(event.target)) onVideoStop();
     },
     true
   );
   document.addEventListener(
     "ended",
     (event) => {
-      if (event.target instanceof HTMLVideoElement) onVideoStop();
+      if (isAutoCoordinatedVideo(event.target)) onVideoStop();
     },
     true
   );

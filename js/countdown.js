@@ -161,16 +161,55 @@ function negrutaCountdownRender(container, days) {
     return;
   }
   container.hidden = false;
+  // Calendar-day distance to the target: 0 means the event is within the
+  // next 24h (today), >=1 means more than 24h away (shown as whole days).
   const daysToGo = Math.round(
     (best.when.getTime() - today.getTime()) / 86400000
   );
+
+  // Two-line banner: line one says what's happening / what's next, line
+  // two is always the countdown quantity itself.
+  let line1;
+  let line2;
   if (daysToGo === 0) {
-    container.className = "cal-countdown cal-countdown-today";
-    container.textContent = `🎉 It's ${best.day.emoji} ${best.day.title} today!`;
-    return;
+    // It's the day itself: count down to midnight, when the 60s refresh
+    // below rolls the banner over to the next important day. Label the
+    // countdown with whatever that next important day is called.
+    const now = Date.now();
+    const midnight = new Date(
+      today.getFullYear(),
+      today.getMonth(),
+      today.getDate() + 1
+    ).getTime();
+    const msLeft = midnight - now;
+    const hoursLeft = Math.floor(msLeft / 3600000);
+    const minutesLeft = Math.floor((msLeft % 3600000) / 60000);
+    let nextTitle = null;
+    let nextMs = Infinity;
+    for (const day of days) {
+      const when = negrutaCountdownNextOccurrence(day.recurrence, today);
+      if (!when) continue;
+      // Strictly after today's event: the next important day ahead.
+      if (when.getTime() > best.when.getTime() && when.getTime() < nextMs) {
+        nextMs = when.getTime();
+        nextTitle = day.title;
+      }
+    }
+    const untilLabel = nextTitle ? `until ${nextTitle}` : "until midnight";
+    line1 = `🎉 It's ${best.day.emoji} ${best.day.title} today!`;
+    line2 = `⏳ ${hoursLeft}h ${minutesLeft}m left ${untilLabel}`;
+  } else {
+    line1 = `Next up: ${best.day.emoji} ${best.day.title}`;
+    line2 = `⏳ ${daysToGo} day${daysToGo === 1 ? "" : "s"} to go (${negrutaCountdownFormatDate(best.when)})`;
   }
-  container.className = "cal-countdown";
-  container.textContent = `⏳ Next up: ${best.day.emoji} ${best.day.title} - ${daysToGo} day${daysToGo === 1 ? "" : "s"} to go (${negrutaCountdownFormatDate(best.when)})`;
+
+  container.className =
+    daysToGo === 0 ? "cal-countdown cal-countdown-today" : "cal-countdown";
+  const line1El = document.createElement("span");
+  line1El.textContent = line1;
+  const line2El = document.createElement("span");
+  line2El.textContent = line2;
+  container.replaceChildren(line1El, line2El);
 }
 
 function negrutaCountdownInit(container) {

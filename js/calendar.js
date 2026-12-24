@@ -128,14 +128,9 @@ function negrutaCalGenerateMonth(year, month1, data) {
     });
   }
 
-  const today = new Date();
   const cells = [];
   for (let day = 1; day <= daysInMonth; day += 1) {
     const date = new Date(year, month1 - 1, day);
-    const isToday =
-      year === today.getFullYear() &&
-      month1 === today.getMonth() + 1 &&
-      day === today.getDate();
     const important = data.importantDays
       .filter((d) => negrutaCalMatchesDay(d.recurrence, date))
       .map((d) => ({ title: d.title, emoji: d.emoji }));
@@ -149,7 +144,6 @@ function negrutaCalGenerateMonth(year, month1, data) {
     cells.push({
       day,
       weekday: negrutaCalIsoWeekday(date),
-      isToday,
       important,
       events,
       surprises: surprises.filter((s) => s.day === day)
@@ -282,11 +276,11 @@ function negrutaCalBuildBand(events, bandIndex) {
   return band;
 }
 
-function negrutaCalBuildCell(cell) {
+function negrutaCalBuildCell(cell, isToday) {
   const cellEl = document.createElement("div");
   cellEl.className = "cal-cell";
   if (cell.weekday >= 6) cellEl.classList.add("cal-cell-weekend");
-  if (cell.isToday) cellEl.classList.add("cal-cell-today");
+  if (isToday) cellEl.classList.add("cal-cell-today");
   if (cell.important.length > 0) {
     cellEl.classList.add("cal-cell-important");
   }
@@ -373,6 +367,14 @@ function negrutaCalRender(state) {
   const { data, year, month1 } = state;
   const monthData = negrutaCalGetMonth(year, month1, data);
 
+  // Recompute the today flag on every render: month data is cached under
+  // "YYYY-MM", so a flag baked in at generation time would go stale once
+  // midnight passes (the highlight would lag behind the real date).
+  const now = new Date();
+  const isCurrentMonth =
+    year === now.getFullYear() && month1 === now.getMonth() + 1;
+  const todayDay = now.getDate();
+
   state.label.textContent = `${new Date(year, month1 - 1, 1).toLocaleString(
     "en-US",
     { month: "long" }
@@ -400,7 +402,7 @@ function negrutaCalRender(state) {
     fragment.appendChild(blank);
   }
   for (const cell of monthData.cells) {
-    fragment.appendChild(negrutaCalBuildCell(cell));
+    fragment.appendChild(negrutaCalBuildCell(cell, isCurrentMonth && cell.day === todayDay));
   }
   // Pad the trailing row so the grid stays rectangular.
   const totalCells = firstWeekday - 1 + monthData.cells.length;
